@@ -1,6 +1,4 @@
-export default {
-  async fetch(request) {
-    const html = `<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -82,9 +80,6 @@ export default {
     }
     .option-btn:hover:not(:disabled) {
       background: #e2e8f0;
-    }
-    .option-btn:disabled {
-      cursor: default;
     }
     .correct-opt {
       background: #dcfce7 !important;
@@ -194,65 +189,65 @@ export default {
     </select>
 
     <button class="load-btn" onclick="loadQuestions()">🔍 ጥያቄዎችን አሳይ (Load Exam)</button>
-
     <div id="quizArea"></div>
   </div>
 
   <script>
     const examBank = [
       {
+        year: "2018",
         session: "2018_Sene",
         course: "Pharmacology",
         q: "A 55-year-old male with hypertension and type 2 diabetes (Serum Creatinine: 1.9 mg/dL [Normal: 0.7-1.3 mg/dL], eGFR: 38 mL/min) needs an antihypertensive agent to slow diabetic nephropathy. Which drug is first-line?",
-        options: [
-          "A) Enalapril",
-          "B) Atenolol",
-          "C) Hydrochlorothiazide",
-          "D) Nifedipine"
-        ],
+        options: ["A) Enalapril", "B) Atenolol", "C) Hydrochlorothiazide", "D) Nifedipine"],
         correctIndex: 0,
         allExplanations: [
-          "✅ <b>A) Enalapril (Correct):</b> ACE inhibitors dilate the efferent glomerular arteriole, decreasing intraglomerular pressure and proteinuria, making them first-line to slow diabetic nephropathy.",
-          "❌ <b>B) Atenolol (Incorrect):</b> Beta-blockers do not provide specific renoprotection in diabetes and can mask hypoglycemia symptoms.",
-          "❌ <b>C) Hydrochlorothiazide (Incorrect):</b> Thiazide diuretics lose effectiveness when eGFR falls below 30–40 mL/min and do not reduce proteinuria.",
-          "❌ <b>D) Nifedipine (Incorrect):</b> Dihydropyridine calcium channel blockers dilate the afferent arteriole, which may worsen glomerular hyperfiltration if used without an ACE inhibitor."
+          "✅ <b>A) Enalapril (Correct):</b> ACE inhibitors dilate the efferent glomerular arteriole, reducing intraglomerular pressure and proteinuria.",
+          "❌ <b>B) Atenolol (Incorrect):</b> Beta-blockers do not provide specific renoprotection and can mask hypoglycemia.",
+          "❌ <b>C) Hydrochlorothiazide (Incorrect):</b> Thiazides lose efficacy when eGFR is below 30-40 mL/min.",
+          "❌ <b>D) Nifedipine (Incorrect):</b> Dilates afferent arteriole and may worsen glomerular hyperfiltration alone."
         ]
       },
       {
+        year: "2018",
         session: "2018_Yekatit",
         course: "Clinical",
-        q: "A 28-year-old pregnant woman at 22 weeks gestation presents with uncomplicated urinary tract infection (UTI). Which antibiotic is safest?",
-        options: [
-          "A) Ciprofloxacin",
-          "B) Doxycycline",
-          "C) Amoxicillin-Clavulanate",
-          "D) Trimethoprim-Sulfamethoxazole"
-        ],
+        q: "A 28-year-old pregnant woman at 22 weeks gestation presents with uncomplicated UTI. Which antibiotic is safest?",
+        options: ["A) Ciprofloxacin", "B) Doxycycline", "C) Amoxicillin-Clavulanate", "D) Trimethoprim-Sulfamethoxazole"],
         correctIndex: 2,
         allExplanations: [
-          "❌ <b>A) Ciprofloxacin (Incorrect):</b> Fluoroquinolones are avoided in pregnancy due to potential cartilage and joint toxicity in the developing fetus.",
-          "❌ <b>B) Doxycycline (Incorrect):</b> Tetracyclines cross the placenta and cause permanent fetal tooth discoloration and inhibition of bone growth.",
-          "✅ <b>C) Amoxicillin-Clavulanate (Correct):</b> Beta-lactam antibiotics are safe throughout all trimesters of pregnancy for treating uncomplicated UTIs.",
-          "❌ <b>D) Trimethoprim-Sulfamethoxazole (Incorrect):</b> Avoided in the 1st trimester (folate antagonism/neural tube defects) and near term (risk of neonatal kernicterus)."
+          "❌ <b>A) Ciprofloxacin (Incorrect):</b> Contraindicated in pregnancy due to fetal cartilage toxicity.",
+          "❌ <b>B) Doxycycline (Incorrect):</b> Causes permanent fetal tooth discoloration and bone growth inhibition.",
+          "✅ <b>C) Amoxicillin-Clavulanate (Correct):</b> Beta-lactams are safe across all trimesters of pregnancy.",
+          "❌ <b>D) Trimethoprim-Sulfamethoxazole (Incorrect):</b> Avoided in 1st trimester (folate antagonism) and near term (kernicterus)."
         ]
       },
       {
+        year: "2018",
         session: "2018_Tikimt",
         course: "DSM",
-        q: "In the Ethiopian Integrated Pharmaceutical Logistics System (IPLS), which document is kept directly with the medicine on the shelf to track stock balances?",
-        options: [
-          "A) Stock Record Card",
-          "B) Bin Card",
-          "C) IFRR Form",
-          "D) Model 19"
-        ],
+        q: "In the Ethiopian IPLS, which document is kept directly on the shelf with the medicine to track stock balances?",
+        options: ["A) Stock Record Card", "B) Bin Card", "C) IFRR Form", "D) Model 19"],
         correctIndex: 1,
         allExplanations: [
-          "❌ <b>A) Stock Record Card (Incorrect):</b> Kept in the store manager's office/desk rather than physically on the shelf with the product.",
-          "✅ <b>B) Bin Card (Correct):</b> Kept directly on the shelf next to each pharmaceutical item to record every receipt, issue, loss/adjustment, and current balance.",
-          "❌ <b>C) IFRR Form (Incorrect):</b> Internal Facility Report and Resupply form is used by dispensing units to report consumption and request stock from the store.",
-          "❌ <b>D) Model 19 (Incorrect):</b> A government financial receiving voucher used when items are officially received into the institution."
+          "❌ <b>A) Stock Record Card (Incorrect):</b> Kept in the store manager office rather than on the shelf.",
+          "✅ <b>B) Bin Card (Correct):</b> Kept physically on the shelf next to each medicine to track receipts, issues, and balance.",
+          "❌ <b>C) IFRR Form (Incorrect):</b> Used by dispensing units to report consumption and request resupply.",
+          "❌ <b>D) Model 19 (Incorrect):</b> Financial receiving voucher used when goods enter the facility."
         ]
       },
       {
+        year: "2017",
         session: "2017_Sene",
+        course: "Pharmaceutics",
+        q: "Which excipient is added to a tablet formulation primarily to promote rapid breakup of the tablet in gastrointestinal fluid?",
+        options: ["A) Magnesium stearate", "B) Sodium starch glycolate", "C) Lactose", "D) Talc"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) Magnesium stearate (Incorrect):</b> Hydrophobic lubricant that can delay disintegration if overused.",
+          "✅ <b>B) Sodium starch glycolate (Correct):</b> Super-disintegrant that swells rapidly upon contact with water.",
+          "❌ <b>C) Lactose (Incorrect):</b> Used primarily as a diluent/filler to add bulk weight.",
+          "❌ <b>D) Talc (Incorrect):</b> Acts mainly as a glidant to improve powder flow."
+        ]
+      },
+      {
