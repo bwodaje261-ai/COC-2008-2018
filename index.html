@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pharmacy EHPLE (2008 - 2018 ዓ.ም)</title>
+  <title>Pharmacy EHPLE (2008 - 2019 ዓ.ም)</title>
   <style>
     body { font-family: Arial, sans-serif; background: #f0f4f8; margin: 0; padding: 15px; color: #1e293b; }
     .container { max-width: 600px; margin: auto; background: #ffffff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
@@ -35,17 +35,20 @@
 </head>
 <body>
   <div class="container">
-    <h2>💊 Pharmacy EHPLE (2008 - 2018 ዓ.ም)</h2>
+    <h2>💊 Pharmacy EHPLE (2008 - 2019 ዓ.ም)</h2>
     <p style="text-align:center; font-size:14px; color:#475569;">ዓመተ ምህረት፣ ዙር (የጥዋት/የከሰዓት 100 ጥያቄ) እና ኮርስ ይምረጡ</p>
 
     <label>1. ዓመተ ምህረት፣ ዙር እና ፈረቃ ይምረጡ (Year, Round & Session):</label>
     <select id="sessionSelect">
-      <option value="ALL_EXAMS">🌟 ሁሉም ዓመታት (All 2008 - 2018 EHPLE)</option>
+      <optgroup label="🆕 2019 ዓ.ም (ታህሳስ EHPLE - 200 ጥያቄ)">
+        <option value="2019_Tahsas_Morning">ታህሳስ 2019 ዓ.ም (ዙር 1) - ☀️ የጥዋት ፈተና (100 ጥያቄ)</option>
+        <option value="2019_Tahsas_Afternoon">ታህሳስ 2019 ዓ.ም (ዙር 1) - 🌤 የከሰዓት ፈተና (100 ጥያቄ)</option>
+      </optgroup>
     </select>
 
     <label>2. የEHPLE ኮርስ ይምረጡ (Course):</label>
     <select id="courseSelect">
-      <option value="ALL">🌟 ሁሉም ኮርሶች (All 2008-2018 EHPLE)</option>
+      <option value="ALL">🌟 ሁሉም ኮርሶች (All EHPLE Courses)</option>
       <option value="Pharmacology">Pharmacology & Therapeutics</option>
       <option value="Clinical">Clinical Pharmacy & Care</option>
       <option value="Pharmaceutics">Pharmaceutics & Manufacturing</option>
@@ -62,7 +65,7 @@
         <div style="font-size:14px; font-weight:bold;" id="progressText">ጥያቄ 1 / 1</div>
       </div>
       <div style="margin-top:8px;">
-        <span class="timer-badge" id="timerText">⏳ የቀረ EHPLE ሰዓት: 00:00</span>
+        <span class="timer-badge" id="timerText">⏳ የEHPLE ሰዓት (2:05:00): 02:05:00</span>
       </div>
     </div>
 
@@ -77,7 +80,7 @@
       <h3>🎉 የEHPLE ልምምዱ ተጠናቋል!</h3>
       <div class="summary-score" id="finalScoreText">ጠቅላላ ውጤት: 0 / 0 (0%)</div>
       <div class="ehple-note">
-        የEHPLE መመዘኛ ሰዓት፡ ለእያንዳንዱ ጥያቄ 1.25 ደቂቃ (75 ሰከንድ) / ለ100 ጥያቄ 125 ደቂቃ (2 ሰዓት ከ05 ደቂቃ)
+        የEHPLE መመዘኛ ሰዓት፡ ለ100 ጥያቄ 125 ደቂቃ (2 ሰዓት ከ05 ደቂቃ) / ለእያንዳንዱ ጥያቄ 75 ሰከንድ
       </div>
       <button type="button" class="load-btn" id="restartBtn" style="margin-bottom:0;">🔄 እንደገና ይሞክሩ (Restart)</button>
     </div>
@@ -86,283 +89,3 @@
       This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
     </div>
   </div>
-  <script>
-    const sessionSelect = document.getElementById("sessionSelect");
-    const rounds = [
-      { id: "Sene", label: "ሰኔ", num: "ዙር 3" },
-      { id: "Yekatit", label: "የካቲት", num: "ዙር 2" },
-      { id: "Tikimt", label: "ጥቅምት", num: "ዙር 1" }
-    ];
-    const shifts = [
-      { id: "Morning", label: "☀️ የጥዋት ፈተና (100 ጥያቄ)" },
-      { id: "Afternoon", label: "🌤 የከሰዓት ፈተና (100 ጥያቄ)" }
-    ];
-
-    for (let yr = 2018; yr >= 2008; yr--) {
-      const group = document.createElement("optgroup");
-      group.label = "📅 " + yr + " ዓ.ም (3 ዙር - 600 ጥያቄ)";
-      rounds.forEach(r => {
-        shifts.forEach(s => {
-          const opt = document.createElement("option");
-          opt.value = yr + "_" + r.id + "_" + s.id;
-          opt.textContent = r.label + " " + yr + " ዓ.ም (" + r.num + ") - " + s.label;
-          group.appendChild(opt);
-        });
-      });
-      sessionSelect.appendChild(group);
-    }
-
-    const examBank = [
-      {
-        course: "Pharmacology",
-        q: "A 55-year-old male with hypertension and type 2 diabetes (Serum Creatinine: 1.9 mg/dL [Normal: 0.7-1.3 mg/dL], eGFR: 38 mL/min) needs an antihypertensive agent to slow diabetic nephropathy. Which drug is first-line?",
-        options: ["A) Enalapril", "B) Atenolol", "C) Hydrochlorothiazide", "D) Nifedipine"],
-        correctIndex: 0,
-        allExplanations: [
-          "✅ <b>A) Enalapril (Correct):</b> ACE inhibitors dilate the efferent glomerular arteriole, reducing intraglomerular pressure and proteinuria.",
-          "❌ <b>B) Atenolol (Incorrect):</b> Beta-blockers do not provide specific renoprotection and can mask hypoglycemia.",
-          "❌ <b>C) Hydrochlorothiazide (Incorrect):</b> Thiazides lose efficacy when eGFR is below 30-40 mL/min.",
-          "❌ <b>D) Nifedipine (Incorrect):</b> Dilates afferent arteriole and may worsen glomerular hyperfiltration alone."
-        ]
-      },
-      {
-        course: "Clinical",
-        q: "A 28-year-old pregnant woman at 22 weeks gestation presents with uncomplicated UTI (WBC: 13.5 x10³/µL [Normal: 4.5-11.0 x10³/µL]). Which antibiotic is safest?",
-        options: ["A) Ciprofloxacin", "B) Doxycycline", "C) Amoxicillin-Clavulanate", "D) Trimethoprim-Sulfamethoxazole"],
-        correctIndex: 2,
-        allExplanations: [
-          "❌ <b>A) Ciprofloxacin (Incorrect):</b> Contraindicated in pregnancy due to fetal cartilage toxicity.",
-          "❌ <b>B) Doxycycline (Incorrect):</b> Causes permanent fetal tooth discoloration and bone growth inhibition.",
-          "✅ <b>C) Amoxicillin-Clavulanate (Correct):</b> Beta-lactams are safe across all trimesters of pregnancy.",
-          "❌ <b>D) Trimethoprim-Sulfamethoxazole (Incorrect):</b> Avoided in 1st trimester (folate antagonism) and near term (kernicterus)."
-        ]
-      },
-      {
-        course: "DSM",
-        q: "In the Ethiopian IPLS, which document is kept directly on the shelf with the medicine to track stock balances?",
-        options: ["A) Stock Record Card", "B) Bin Card", "C) IFRR Form", "D) Model 19"],
-        correctIndex: 1,
-        allExplanations: [
-          "❌ <b>A) Stock Record Card (Incorrect):</b> Kept in the store manager office rather than on the shelf.",
-          "✅ <b>B) Bin Card (Correct):</b> Kept physically on the shelf next to each medicine to track receipts, issues, and balance.",
-          "❌ <b>C) IFRR Form (Incorrect):</b> Used by dispensing units to report consumption and request resupply.",
-          "❌ <b>D) Model 19 (Incorrect):</b> Financial receiving voucher used when goods enter the facility."
-        ]
-      },
-      {
-        course: "Pharmaceutics",
-        q: "Which excipient is added to a tablet formulation primarily to promote rapid breakup of the tablet in gastrointestinal fluid?",
-        options: ["A) Magnesium stearate", "B) Sodium starch glycolate", "C) Lactose", "D) Talc"],
-        correctIndex: 1,
-        allExplanations: [
-          "❌ <b>A) Magnesium stearate (Incorrect):</b> Hydrophobic lubricant that can delay disintegration if overused.",
-          "✅ <b>B) Sodium starch glycolate (Correct):</b> Super-disintegrant that swells rapidly upon contact with water.",
-          "❌ <b>C) Lactose (Incorrect):</b> Used primarily as a diluent/filler to add bulk weight.",
-          "❌ <b>D) Talc (Incorrect):</b> Acts mainly as a glidant to improve powder flow."
-        ]
-      },
-      {
-        course: "MedChem",
-        q: "Which functional group in Penicillin G is directly cleaved by bacterial beta-lactamase enzymes, leading to loss of antibacterial activity?",
-        options: ["A) Thiazolidine ring", "B) Four-membered beta-lactam ring", "C) Carboxylic acid group", "D) Phenylacetamide side chain"],
-        correctIndex: 1,
-        allExplanations: [
-          "❌ <b>A) Thiazolidine ring (Incorrect):</b> Fused ring attached to the beta-lactam ring, not the primary site of hydrolysis.",
-          "✅ <b>B) Four-membered beta-lactam ring (Correct):</b> Strained amide bond hydrolyzed by beta-lactamase to inactive penicilloic acid.",
-          "❌ <b>C) Carboxylic acid group (Incorrect):</b> Required for binding to penicillin-binding proteins (PBPs).",
-          "❌ <b>D) Phenylacetamide side chain (Incorrect):</b> Determines spectrum of activity and acid stability."
-        ]
-      },
-      {
-        course: "Law",
-        q: "Under Ethiopian Food and Drug Authority (EFDA) regulations, what is the maximum validity period for a standard narcotic/psychotropic prescription before dispensing?",
-        options: ["A) 30 days", "B) 15 days", "C) 7 days", "D) 60 days"],
-        correctIndex: 1,
-        allExplanations: [
-          "❌ <b>A) 30 days (Incorrect):</b> Applies to regular prescriptions, not controlled substances.",
-          "✅ <b>B) 15 days (Correct):</b> Narcotic and psychotropic prescriptions must be dispensed within 15 days of issuance.",
-          "❌ <b>C) 7 days (Incorrect):</b> Shorter than the official EFDA regulatory window.",
-          "❌ <b>D) 60 days (Incorrect):</b> Exceeds legal dispensing limits."
-        ]
-      }
-    ];
-    let currentQuestions = [];
-    let currentIdx = 0;
-    let userAnswers = [];
-    let timerInterval = null;
-    let remainingSeconds = 0;
-    let timeExpired = false;
-
-    function formatEHPLETime(sec) {
-      const hrs = Math.floor(sec / 3600);
-      const mins = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
-      const secs = String(sec % 60).padStart(2, "0");
-      if (hrs > 0) return hrs + ":" + mins + ":" + secs;
-      return mins + ":" + secs;
-    }
-
-    function startEHPLECountdown(totalQ) {
-      clearInterval(timerInterval);
-      timeExpired = false;
-      remainingSeconds = totalQ * 75; // በ EHPLE መመዘኛ 1.25 ደቂቃ (75 ሰከንድ) ለ1 ጥያቄ
-      const timerEl = document.getElementById("timerText");
-      timerEl.classList.remove("timer-danger");
-      timerEl.textContent = "⏳ የቀረ EHPLE ሰዓት: " + formatEHPLETime(remainingSeconds);
-
-      timerInterval = setInterval(() => {
-        remainingSeconds--;
-        if (remainingSeconds <= 30) timerEl.classList.add("timer-danger");
-        if (remainingSeconds <= 0) {
-          clearInterval(timerInterval);
-          timeExpired = true;
-          timerEl.textContent = "⏰ የEHPLE ሰዓት አልቋል! (Time Up)";
-          finishExam();
-          renderCurrentQuestion();
-        } else {
-          timerEl.textContent = "⏳ የቀረ EHPLE ሰዓት: " + formatEHPLETime(remainingSeconds);
-        }
-      }, 1000);
-    }
-
-    function getScore() {
-      let s = 0;
-      userAnswers.forEach((ans, idx) => {
-        if (ans !== null && ans === currentQuestions[idx].correctIndex) s++;
-      });
-      return s;
-    }
-
-    function updateHeaderStats() {
-      const total = currentQuestions.length;
-      const score = getScore();
-      document.getElementById("scoreText").textContent = "ውጤት (Score): " + score + " / " + total;
-      document.getElementById("progressText").textContent = "ጥያቄ " + (currentIdx + 1) + " / " + total;
-    }
-
-    function finishExam() {
-      clearInterval(timerInterval);
-      const total = currentQuestions.length;
-      const score = getScore();
-      const pct = total > 0 ? Math.round((score / total) * 100) : 0;
-      document.getElementById("finalScoreText").textContent = "ጠቅላላ ውጤት: " + score + " / " + total + " (" + pct + "%)";
-      document.getElementById("summaryCard").style.display = "block";
-    }
-
-    function renderCurrentQuestion() {
-      const quizArea = document.getElementById("quizArea");
-      quizArea.innerHTML = "";
-      const item = currentQuestions[currentIdx];
-      const chosenIdx = userAnswers[currentIdx];
-      const selectedSessionText = sessionSelect.options[sessionSelect.selectedIndex].text;
-
-      updateHeaderStats();
-
-      const card = document.createElement("div");
-      card.className = "card";
-
-      const badge = document.createElement("span");
-      badge.className = "badge";
-      badge.textContent = selectedSessionText + " | " + item.course;
-      card.appendChild(badge);
-
-      const qP = document.createElement("p");
-      qP.innerHTML = "<b>Q" + (currentIdx + 1) + ".</b> " + item.q;
-      card.appendChild(qP);
-
-      const expDiv = document.createElement("div");
-      expDiv.className = "explanation";
-      const statusDiv = document.createElement("div");
-      statusDiv.className = "status-msg";
-      expDiv.appendChild(statusDiv);
-
-      const expBody = document.createElement("div");
-      expBody.innerHTML = item.allExplanations.join("<br><br>");
-      expDiv.appendChild(expBody);
-
-      item.options.forEach((opt, optIdx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "option-btn";
-        btn.textContent = opt;
-
-        if (chosenIdx !== null || timeExpired) {
-          btn.disabled = true;
-          if (optIdx === item.correctIndex) btn.classList.add("correct-opt");
-          if (optIdx === chosenIdx && chosenIdx !== item.correctIndex) btn.classList.add("wrong-opt");
-        }
-
-        btn.onclick = function() {
-          if (userAnswers[currentIdx] !== null || timeExpired) return;
-          userAnswers[currentIdx] = optIdx;
-          updateHeaderStats();
-          renderCurrentQuestion();
-          if (userAnswers.every(a => a !== null)) finishExam();
-        };
-        card.appendChild(btn);
-      });
-
-      if (chosenIdx !== null) {
-        if (chosenIdx === item.correctIndex) {
-          statusDiv.innerHTML = "🎉 ትክክል ነዎት! (Correct Answer)";
-          statusDiv.style.color = "#15803d";
-        } else {
-          statusDiv.innerHTML = "⚠️ ተሳስተዋል! ትክክለኛው መልስ በአረንጓዴ ተመልክቷል (Incorrect)";
-          statusDiv.style.color = "#b91c1c";
-        }
-        expDiv.style.display = "block";
-      }
-
-      card.appendChild(expDiv);
-      quizArea.appendChild(card);
-
-      const prevBtn = document.getElementById("prevBtn");
-      const nextBtn = document.getElementById("nextBtn");
-      prevBtn.disabled = (currentIdx === 0);
-      if (currentIdx === currentQuestions.length - 1) {
-        nextBtn.textContent = "✅ ፈተናውን ጨርስ (Finish)";
-      } else {
-        nextBtn.textContent = "Next (ቀጣይ) ➡️";
-      }
-    }
-
-    function loadQuestions() {
-      const selectedCourse = document.getElementById("courseSelect").value;
-      currentQuestions = examBank.filter(item => selectedCourse === "ALL" || item.course === selectedCourse);
-      currentIdx = 0;
-      userAnswers = new Array(currentQuestions.length).fill(null);
-      document.getElementById("summaryCard").style.display = "none";
-      document.getElementById("scorePanel").style.display = "block";
-      document.getElementById("navRow").style.display = "flex";
-      startEHPLECountdown(currentQuestions.length);
-      renderCurrentQuestion();
-    }
-
-    document.getElementById("prevBtn").addEventListener("click", () => {
-      if (currentIdx > 0) {
-        currentIdx--;
-        renderCurrentQuestion();
-      }
-    });
-
-    document.getElementById("nextBtn").addEventListener("click", () => {
-      if (currentIdx < currentQuestions.length - 1) {
-        currentIdx++;
-        renderCurrentQuestion();
-      } else {
-        finishExam();
-      }
-    });
-
-    document.getElementById("loadBtn").addEventListener("click", loadQuestions);
-    document.getElementById("restartBtn").addEventListener("click", loadQuestions);
-  </script>
-</body>
-</html>`;
-
-    return new Response(html, {
-      headers: {
-        "content-type": "text/html;charset=UTF-8",
-      },
-    });
-  },
-};
