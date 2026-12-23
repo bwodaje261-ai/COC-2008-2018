@@ -1,4 +1,105 @@
 
+  <script>
+    const sessionSelect = document.getElementById("sessionSelect");
+    const rounds = [
+      { id: "Sene", label: "ሰኔ", num: "ዙር 3" },
+      { id: "Yekatit", label: "የካቲት", num: "ዙር 2" },
+      { id: "Tikimt", label: "ጥቅምት", num: "ዙር 1" }
+    ];
+    const shifts = [
+      { id: "Morning", label: "☀️ የጥዋት ፈተና (100 ጥያቄ)" },
+      { id: "Afternoon", label: "🌤 የከሰዓት ፈተና (100 ጥያቄ)" }
+    ];
+
+    for (let yr = 2018; yr >= 2008; yr--) {
+      const group = document.createElement("optgroup");
+      group.label = "📅 " + yr + " ዓ.ም (3 ዙር - 600 ጥያቄ)";
+      for (let i = 0; i < rounds.length; i++) {
+        for (let j = 0; j < shifts.length; j++) {
+          const opt = document.createElement("option");
+          opt.value = yr + "_" + rounds[i].id + "_" + shifts[j].id;
+          opt.textContent = rounds[i].label + " " + yr + " ዓ.ም (" + rounds[i].num + ") - " + shifts[j].label;
+          group.appendChild(opt);
+        }
+      }
+      sessionSelect.appendChild(group);
+    }
+
+    const morningQuestions = [
+      {
+        course: "Pharmacology",
+        q: "[Morning] A 58-year-old male with chronic heart failure (HFrEF, LVEF 32%) and serum potassium 4.2 mEq/L [Normal: 3.5-5.0 mEq/L] is started on spironolactone. Which adverse effect requires closest laboratory monitoring?",
+        options: ["A) Hypokalemia", "B) Hyperkalemia", "C) Hypernatremia", "D) Hypoglycemia"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) Hypokalemia (Incorrect):</b> Caused by loop/thiazide diuretics, whereas spironolactone spares potassium.",
+          "✅ <b>B) Hyperkalemia (Correct):</b> Aldosterone antagonism reduces renal potassium excretion, risking life-threatening hyperkalemia.",
+          "❌ <b>C) Hypernatremia (Incorrect):</b> Spironolactone promotes mild sodium excretion rather than retention.",
+          "❌ <b>D) Hypoglycemia (Incorrect):</b> Not a direct metabolic effect of mineralocorticoid receptor antagonists."
+        ]
+      },
+      {
+        course: "Clinical",
+        q: "[Morning] A 34-year-old female with newly diagnosed pulmonary tuberculosis (ALT: 24 U/L [Normal: 7-56 U/L]) develops orange-red discoloration of tears and urine after 3 days of RHZE therapy. What is the appropriate action?",
+        options: ["A) Discontinue Rifampicin immediately", "B) Reassure the patient that this is a harmless effect of Rifampicin", "C) Reduce Isoniazid dose by 50%", "D) Switch Pyrazinamide to Ethambutol"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) Discontinue Rifampicin (Incorrect):</b> Stopping a core first-line anti-TB drug risks treatment failure.",
+          "✅ <b>B) Reassure the patient (Correct):</b> Rifampicin metabolites benignly color body fluids orange-red; counseling improves adherence.",
+          "❌ <b>C) Reduce Isoniazid dose (Incorrect):</b> Isoniazid does not cause fluid discoloration.",
+          "❌ <b>D) Switch Pyrazinamide (Incorrect):</b> Unnecessary regimen modification."
+        ]
+      },
+      {
+        course: "DSM",
+        q: "[Morning] In Ethiopian public health facilities, which IPLS tool is used by the pharmacy store manager to calculate resupply quantities every two months?",
+        options: ["A) Report and Requisition Form (RRF)", "B) Bin Card", "C) Patient Registration Book", "D) Model 22"],
+        correctIndex: 0,
+        allExplanations: [
+          "✅ <b>A) Report and Requisition Form (RRF) (Correct):</b> Sent bi-monthly to EPSS to report stock on hand and request resupply up to maximum stock level.",
+          "❌ <b>B) Bin Card (Incorrect):</b> Tracks individual shelf transactions rather than bi-monthly facility-wide resupply.",
+          "❌ <b>C) Patient Registration Book (Incorrect):</b> Records dispensing encounters at the dispensary.",
+          "❌ <b>D) Model 22 (Incorrect):</b> Used for issuing items internally rather than ordering from EPSS."
+        ]
+      },
+      {
+        course: "Pharmaceutics",
+        q: "[Morning] During sterile parenteral compounding, which filtration pore size is standard for removing bacteria from heat-labile solutions?",
+        options: ["A) 5.0 micrometers", "B) 1.2 micrometers", "C) 0.45 micrometers", "D) 0.22 micrometers"],
+        correctIndex: 3,
+        allExplanations: [
+          "❌ <b>A) 5.0 micrometers (Incorrect):</b> Used for filtering large glass particles from ampoules.",
+          "❌ <b>B) 1.2 micrometers (Incorrect):</b> Used for lipid emulsions and larger fungi/particulates.",
+          "❌ <b>C) 0.45 micrometers (Incorrect):</b> Clarifying filter that allows small bacteria like Pseudomonas to pass.",
+          "✅ <b>D) 0.22 micrometers (Correct):</b> Sterilizing-grade membrane filter capable of retaining bacteria."
+        ]
+      },
+      {
+        course: "MedChem",
+        q: "[Morning] Which structural modification in Amoxicillin compared to Ampicillin increases its oral bioavailability and reduces GI side effects?",
+        options: ["A) Addition of a para-hydroxyl group on the phenyl ring", "B) Methylation of the beta-lactam nitrogen", "C) Removal of the amino group", "D) Replacement of sulfur with oxygen"],
+        correctIndex: 0,
+        allExplanations: [
+          "✅ <b>A) Para-hydroxyl group (Correct):</b> Enhances peptide transporter (PEPT1) uptake in the small intestine, yielding ~90% oral absorption.",
+          "❌ <b>B) Methylation of beta-lactam nitrogen (Incorrect):</b> Would destroy antibacterial activity.",
+          "❌ <b>C) Removal of amino group (Incorrect):</b> Would revert spectrum back toward Penicillin G.",
+          "❌ <b>D) Replacement of sulfur with oxygen (Incorrect):</b> Describes oxapenams/clavulanic acid rather than amoxicillin."
+        ]
+      },
+      {
+        course: "Law",
+        q: "[Morning] Under EFDA pharmacy practice standards, which professional is legally authorized to dispense prescription-only medicines in a community pharmacy?",
+        options: ["A) Any pharmacy cashier", "B) Registered Pharmacist", "C) Nurse practitioner", "D) Laboratory technologist"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) Pharmacy cashier (Incorrect):</b> Not licensed to handle or counsel on pharmaceuticals.",
+          "✅ <b>B) Registered Pharmacist (Correct):</b> Holds the legal license and clinical authority to dispense and verify prescriptions.",
+          "❌ <b>C) Nurse practitioner (Incorrect):</b> Not licensed to operate or dispense in a retail pharmacy.",
+          "❌ <b>D) Laboratory technologist (Incorrect):</b> Scope of practice is limited to diagnostic testing."
+        ]
+      }
+    ];
+
     const afternoonQuestions = [
       {
         course: "Pharmacology",
