@@ -86,3 +86,103 @@
       This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
     </div>
   </div>
+  <script>
+    const sessionSelect = document.getElementById("sessionSelect");
+    const rounds = [
+      { id: "Sene", label: "ሰኔ", num: "ዙር 3" },
+      { id: "Yekatit", label: "የካቲት", num: "ዙር 2" },
+      { id: "Tikimt", label: "ጥቅምት", num: "ዙር 1" }
+    ];
+    const shifts = [
+      { id: "Morning", label: "☀️ የጥዋት ፈተና (100 ጥያቄ)" },
+      { id: "Afternoon", label: "🌤 የከሰዓት ፈተና (100 ጥያቄ)" }
+    ];
+
+    for (let yr = 2018; yr >= 2008; yr--) {
+      const group = document.createElement("optgroup");
+      group.label = "📅 " + yr + " ዓ.ም (3 ዙር - 600 ጥያቄ)";
+      rounds.forEach(r => {
+        shifts.forEach(s => {
+          const opt = document.createElement("option");
+          opt.value = yr + "_" + r.id + "_" + s.id;
+          opt.textContent = r.label + " " + yr + " ዓ.ም (" + r.num + ") - " + s.label;
+          group.appendChild(opt);
+        });
+      });
+      sessionSelect.appendChild(group);
+    }
+
+    const examBank = [
+      {
+        course: "Pharmacology",
+        q: "A 55-year-old male with hypertension and type 2 diabetes (Serum Creatinine: 1.9 mg/dL [Normal: 0.7-1.3 mg/dL], eGFR: 38 mL/min) needs an antihypertensive agent to slow diabetic nephropathy. Which drug is first-line?",
+        options: ["A) Enalapril", "B) Atenolol", "C) Hydrochlorothiazide", "D) Nifedipine"],
+        correctIndex: 0,
+        allExplanations: [
+          "✅ <b>A) Enalapril (Correct):</b> ACE inhibitors dilate the efferent glomerular arteriole, reducing intraglomerular pressure and proteinuria.",
+          "❌ <b>B) Atenolol (Incorrect):</b> Beta-blockers do not provide specific renoprotection and can mask hypoglycemia.",
+          "❌ <b>C) Hydrochlorothiazide (Incorrect):</b> Thiazides lose efficacy when eGFR is below 30-40 mL/min.",
+          "❌ <b>D) Nifedipine (Incorrect):</b> Dilates afferent arteriole and may worsen glomerular hyperfiltration alone."
+        ]
+      },
+      {
+        course: "Clinical",
+        q: "A 28-year-old pregnant woman at 22 weeks gestation presents with uncomplicated UTI (WBC: 13.5 x10³/µL [Normal: 4.5-11.0 x10³/µL]). Which antibiotic is safest?",
+        options: ["A) Ciprofloxacin", "B) Doxycycline", "C) Amoxicillin-Clavulanate", "D) Trimethoprim-Sulfamethoxazole"],
+        correctIndex: 2,
+        allExplanations: [
+          "❌ <b>A) Ciprofloxacin (Incorrect):</b> Contraindicated in pregnancy due to fetal cartilage toxicity.",
+          "❌ <b>B) Doxycycline (Incorrect):</b> Causes permanent fetal tooth discoloration and bone growth inhibition.",
+          "✅ <b>C) Amoxicillin-Clavulanate (Correct):</b> Beta-lactams are safe across all trimesters of pregnancy.",
+          "❌ <b>D) Trimethoprim-Sulfamethoxazole (Incorrect):</b> Avoided in 1st trimester (folate antagonism) and near term (kernicterus)."
+        ]
+      },
+      {
+        course: "DSM",
+        q: "In the Ethiopian IPLS, which document is kept directly on the shelf with the medicine to track stock balances?",
+        options: ["A) Stock Record Card", "B) Bin Card", "C) IFRR Form", "D) Model 19"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) Stock Record Card (Incorrect):</b> Kept in the store manager office rather than on the shelf.",
+          "✅ <b>B) Bin Card (Correct):</b> Kept physically on the shelf next to each medicine to track receipts, issues, and balance.",
+          "❌ <b>C) IFRR Form (Incorrect):</b> Used by dispensing units to report consumption and request resupply.",
+          "❌ <b>D) Model 19 (Incorrect):</b> Financial receiving voucher used when goods enter the facility."
+        ]
+      },
+      {
+        course: "Pharmaceutics",
+        q: "Which excipient is added to a tablet formulation primarily to promote rapid breakup of the tablet in gastrointestinal fluid?",
+        options: ["A) Magnesium stearate", "B) Sodium starch glycolate", "C) Lactose", "D) Talc"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) Magnesium stearate (Incorrect):</b> Hydrophobic lubricant that can delay disintegration if overused.",
+          "✅ <b>B) Sodium starch glycolate (Correct):</b> Super-disintegrant that swells rapidly upon contact with water.",
+          "❌ <b>C) Lactose (Incorrect):</b> Used primarily as a diluent/filler to add bulk weight.",
+          "❌ <b>D) Talc (Incorrect):</b> Acts mainly as a glidant to improve powder flow."
+        ]
+      },
+      {
+        course: "MedChem",
+        q: "Which functional group in Penicillin G is directly cleaved by bacterial beta-lactamase enzymes, leading to loss of antibacterial activity?",
+        options: ["A) Thiazolidine ring", "B) Four-membered beta-lactam ring", "C) Carboxylic acid group", "D) Phenylacetamide side chain"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) Thiazolidine ring (Incorrect):</b> Fused ring attached to the beta-lactam ring, not the primary site of hydrolysis.",
+          "✅ <b>B) Four-membered beta-lactam ring (Correct):</b> Strained amide bond hydrolyzed by beta-lactamase to inactive penicilloic acid.",
+          "❌ <b>C) Carboxylic acid group (Incorrect):</b> Required for binding to penicillin-binding proteins (PBPs).",
+          "❌ <b>D) Phenylacetamide side chain (Incorrect):</b> Determines spectrum of activity and acid stability."
+        ]
+      },
+      {
+        course: "Law",
+        q: "Under Ethiopian Food and Drug Authority (EFDA) regulations, what is the maximum validity period for a standard narcotic/psychotropic prescription before dispensing?",
+        options: ["A) 30 days", "B) 15 days", "C) 7 days", "D) 60 days"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) 30 days (Incorrect):</b> Applies to regular prescriptions, not controlled substances.",
+          "✅ <b>B) 15 days (Correct):</b> Narcotic and psychotropic prescriptions must be dispensed within 15 days of issuance.",
+          "❌ <b>C) 7 days (Incorrect):</b> Shorter than the official EFDA regulatory window.",
+          "❌ <b>D) 60 days (Incorrect):</b> Exceeds legal dispensing limits."
+        ]
+      }
+    ];
