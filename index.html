@@ -352,3 +352,79 @@
         ]
       }
     ];
+
+      const practiceAndCalcQuestions = [
+      {
+        course: "PharmacyPractice",
+        q: "During dispensing in a community pharmacy, a patient presents a prescription for Tetracycline 500 mg capsules and Ferrous Sulfate 325 mg tablets. What is the mandatory pharmacist counseling point?",
+        options: ["A) Take both tablets together with milk", "B) Separate administration by at least 2 to 3 hours", "C) Crush tetracycline into warm juice", "D) Take ferrous sulfate only at bedtime with antacids"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) Take together with milk:</b> መልስ ያልሆነበት ምክንያት፡ በወተት ውስጥ ያለው ካልሲየም መድኃኒቱን አስሮ እንዳይሰራ ያደርገዋል። <br>🔹 <b>ተግባር (Role):</b> Forms insoluble calcium-tetracycline chelates, causing antibiotic treatment failure.",
+          "✅ <b>B) Separate by 2-3 hours:</b> ትክክለኛ መልስ፡ ብረት (Iron) እና ቴትራሳይክሊን በአንድ ላይ ከተወሰዱ ተጣብቀው (Chelation) መምጠጥ ስለሚያቆሙ መለያየት አለባቸው። <br>🔹 <b>ተግባር (Role):</b> Prevents divalent cation chelation in the GI tract, ensuring full absorption of both drugs.",
+          "❌ <b>C) Crush into juice:</b> መልስ ያልሆነበት ምክንያት፡ ካፕሱሉን መክፈት የጉሮሮ መቃጠል (Esophageal ulceration) ያስከትላል። <br>🔹 <b>ተግባር (Role):</b> Improper dosage manipulation that increases local mucosal irritation.",
+          "❌ <b>D) Take with antacids:</b> መልስ ያልሆነበት ምክንያት፡ አንታሲዶች አሉሚኒየምና ማግኒዚየም ስላላቸው ሁለቱንም መድኃኒቶች ይዘጋሉ። <br>🔹 <b>ተግባር (Role):</b> Neutralizes gastric acid, which impairs iron dissolution and chelates tetracyclines."
+        ]
+      },
+      {
+        course: "PharmacyPractice",
+        q: "In good dispensing practice, a pharmacist receives a prescription written as 'Amoxicillin 500 mg, Sig: 1 cap tid for 7 days' without the patient's age or weight on a pediatric-looking card. What should the pharmacist do first?",
+        options: ["A) Dispense adult capsules immediately", "B) Contact the prescriber to verify patient age and weight", "C) Substitute with Azithromycin suspension", "D) Halve the capsule powder manually"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) Dispense adult capsules:</b> መልስ ያልሆነበት ምክንያት፡ ታካሚው ህጻን ከሆነ ከፍተኛ የመድኃኒት መመረዝ (Overdose) ያስከትላል። <br>🔹 <b>ተግባር (Role):</b> Unsafe dispensing practice violating prescription verification standards.",
+          "✅ <b>B) Contact prescriber to verify:</b> ትክክለኛ መልስ፡ የታካሚው ዕድሜና ክብደት ሳይረጋገጥ ትክክለኛውን መጠን (Dose) ማረጋገጥ አይቻልም። <br>🔹 <b>ተግባር (Role):</b> Essential clinical verification step in Good Dispensing Practice to prevent medication errors.",
+          "❌ <b>C) Substitute Azithromycin:</b> መልስ ያልሆነበት ምክንያት፡ ያለ ሐኪም ፈቃድ የመድኃኒት ዓይነት መቀየር ህገ-ወጥ ነው። <br>🔹 <b>ተግባር (Role):</b> Therapeutic substitution requiring explicit prescriber authorization.",
+          "❌ <b>D) Halve capsule powder:</b> መልስ ያልሆነበት ምክንያት፡ ትክክለኛ መጠን ስለማይሰጥና ህጻናት መዋጥ ስለማይችሉ ስህተት ነው። <br>🔹 <b>ተግባር (Role):</b> Inaccurate compounding method when commercial pediatric suspensions exist."
+        ]
+      },
+      {
+        course: "Calculations",
+        q: "A 15 kg child requires Amoxicillin oral suspension at 40 mg/kg/day divided into two doses (BID). If the available suspension is 250 mg/5 mL, how many milliliters should the parent give per single dose?",
+        options: ["A) 3 mL", "B) 6 mL", "C) 12 mL", "D) 15 mL"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) 3 mL:</b> መልስ ያልሆነበት ምክንያት፡ ይህ 150 mg ብቻ ይሰጣል (በቀን 300 mg ማለት ነው)። <br>🔹 <b>ተግባር (Role):</b> Delivers 150 mg per dose (half of the required pediatric dose).",
+          "✅ <b>B) 6 mL:</b> ትክክለኛ መልስ፡ ጠቅላላ የቀን ዶዝ = 15 kg × 40 mg = 600 mg/day፤ ለሁለት ሲከፈል 300 mg/dose፤ (300 mg × 5 mL) ÷ 250 mg = 6 mL ይሆናል። <br>🔹 <b>ተግባር (Role):</b> Delivers the exact 300 mg single dose required every 12 hours.",
+          "❌ <b>C) 12 mL:</b> መልስ ያልሆነበት ምክንያት፡ ይህ የሙሉ ቀን (600 mg) መጠን እንጂ የአንድ ጊዜ ዶዝ አይደለም። <br>🔹 <b>ተግባር (Role):</b> Total daily volume (600 mg/day) before dividing into BID dosing.",
+          "❌ <b>D) 15 mL:</b> መልስ ያልሆነበት ምክንያት፡ ይህ 750 mg ይሰጣል፤ ለህጻኑ በጣም የበዛ መጠን ነው። <br>🔹 <b>ተግባር (Role):</b> Delivers 750 mg, exceeding the prescribed pediatric dose."
+        ]
+      },
+      {
+        course: "Calculations",
+        q: "An IV infusion of 1,000 mL Normal Saline (0.9% NaCl) is ordered to run over 8 hours using an IV administration set with a drop factor of 20 drops/mL. What is the correct flow rate in drops per minute (gtt/min)?",
+        options: ["A) 21 gtt/min", "B) 42 gtt/min", "C) 63 gtt/min", "D) 125 gtt/min"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) 21 gtt/min:</b> መልስ ያልሆነበት ምክንያት፡ ይህ በ10 drops/mL ቱቦ ሲሰላ የሚመጣ ቁጥር ነው። <br>🔹 <b>ተግባር (Role):</b> Flow rate when using a 10 gtt/mL macrodrip tubing set.",
+          "✅ <b>B) 42 gtt/min:</b> ትክክለኛ መልስ፡ (1000 mL × 20 gtt/mL) ÷ (8 hr × 60 min) = 20,000 ÷ 480 = 41.67 ≈ 42 gtt/min። <br>🔹 <b>ተግባር (Role):</b> Accurately infuses 1,000 mL over 8 hours using a 20 gtt/mL set.",
+          "❌ <b>C) 63 gtt/min:</b> መልስ ያልሆነበት ምክንያት፡ ፈሳሹን በ5.3 ሰዓት ውስጥ ጨርሶ የልብ ጫና ይፈጥራል። <br>🔹 <b>ተግባር (Role):</b> Faster infusion rate (~188 mL/hr) unsuitable for an 8-hour order.",
+          "❌ <b>D) 125 gtt/min:</b> መልስ ያልሆነበት ምክንያት፡ 125 የሚለው mL/hour እንጂ drops/minute አይደለም። <br>🔹 <b>ተግባር (Role):</b> Hourly volume rate (125 mL/hr) rather than drop rate."
+        ]
+      },
+      {
+        course: "FirstLine",
+        q: "What is the standard first-line quadruple therapy for Helicobacter pylori eradication in Ethiopia where clarithromycin resistance is >15%?",
+        options: ["A) PPI + Clarithromycin + Amoxicillin", "B) PPI + Bismuth subsalicylate + Metronidazole + Tetracycline", "C) Ranitidine + Metronidazole alone", "D) Omeprazole + Ciprofloxacin + Ampicillin"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) Clarithromycin triple therapy:</b> መልስ ያልሆነበት ምክንያት፡ የክላሪትሮማይሲን መላመድ (Resistance) ከ15% በላይ ሲሆን አይመከርም። <br>🔹 <b>ተግባር (Role):</b> Legacy triple therapy restricted to areas with low clarithromycin resistance.",
+          "✅ <b>B) Bismuth Quadruple Therapy:</b> ትክክለኛ መልስ፡ የመድኃኒት መላመድ በሚበዛበት አካባቢ PPI + Bismuth + Metronidazole + Tetracycline ለ10-14 ቀን First-line ነው። <br>🔹 <b>ተግባር (Role):</b> Four-drug regimen achieving >90% H. pylori eradication despite macrolide resistance.",
+          "❌ <b>C) Ranitidine + Metronidazole:</b> መልስ ያልሆነበት ምክንያት፡ አንድ አንቲባዮቲክ ብቻ ባክቴሪያውን አያጠፋም። <br>🔹 <b>ተግባር (Role):</b> Inadequate dual therapy with high failure and resistance rates.",
+          "❌ <b>D) Omeprazole + Ciprofloxacin:</b> መልስ ያልሆነበት ምክንያት፡ ለH. pylori መደበኛ የህክምና መመሪያ ውስጥ የለም። <br>🔹 <b>ተግባር (Role):</b> Non-standard combination not recommended for peptic ulcer disease."
+        ]
+      },
+      {
+        course: "DSM",
+        q: "Which inventory management method prioritizes dispensing medicines with the earliest expiration date first, regardless of when they were received?",
+        options: ["A) FIFO (First-In, First-Out)", "B) FEFO (First-Expiry, First-Out)", "C) LIFO (Last-In, First-Out)", "D) VEN Classification"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) FIFO:</b> መልስ ያልሆነበት ምክንያት፡ ቀድሞ የገባውን እንጂ ቀድሞ ጊዜው የሚያልፍበትን አያስቀድምም። <br>🔹 <b>ተግባር (Role):</b> Issues stock based on arrival date; suitable for non-perishable goods.",
+          "✅ <b>B) FEFO:</b> ትክክለኛ መልስ፡ መድኃኒቶች ጊዜያቸው አልፎባቸው እንዳይባክኑ ቀድሞ የሚያበቃውን ቀድሞ ማውጣት (FEFO) ግዴታ ነው። <br>🔹 <b>ተግባር (Role):</b> Minimizes pharmaceutical wastage by dispensing shortest-expiry batches first.",
+          "❌ <b>C) LIFO:</b> መልስ ያልሆነበት ምክንያት፡ የቆዩ መድኃኒቶች መደርደሪያ ላይ እንዲበላሹ ያደርጋል። <br>🔹 <b>ተግባር (Role):</b> Accounting inventory method unsuitable for healthcare supply chains.",
+          "❌ <b>D) VEN Classification:</b> መልስ ያልሆነበት ምክንያት፡ መድኃኒቶችን በህይወት አድንነት (Vital, Essential, Non-essential) የሚከፋፍል ነው። <br>🔹 <b>ተግባር (Role):</b> Prioritizes procurement budgets based on clinical criticality."
+        ]
+      }
+    ];
+      
