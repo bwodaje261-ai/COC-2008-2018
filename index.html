@@ -1,242 +1,6 @@
-<!DOCTYPE html>
-<html lang="am">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pharmacy EHPLE (2008 - 2019 ዓ.ም)</title>
-  <style>
-    body { font-family: Arial, sans-serif; background: #f0f4f8; margin: 0; padding: 15px; color: #1e293b; }
-    .container { max-width: 600px; margin: auto; background: #ffffff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
-    h2 { text-align: center; color: #0f766e; margin-top: 0; }
-    label { font-weight: bold; display: block; margin-top: 12px; margin-bottom: 5px; }
-    select, .load-btn { width: 100%; padding: 12px; font-size: 15px; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 12px; box-sizing: border-box; background: #ffffff; }
-    .load-btn { background: #0f766e; color: white; font-weight: bold; border: none; cursor: pointer; }
-    .score-panel { display: none; background: #0f766e; color: white; padding: 14px; border-radius: 10px; margin-top: 10px; }
-    .panel-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .timer-badge { background: #ffffff; color: #0f766e; padding: 6px 12px; border-radius: 8px; font-weight: bold; font-size: 14px; }
-    .timer-danger { background: #fee2e2 !important; color: #b91c1c !important; }
-    .card { background: #f8fafc; border-left: 4px solid #0f766e; padding: 15px; margin-top: 15px; border-radius: 8px; }
-    .badge { display: inline-block; background: #ccfbf1; color: #0f766e; padding: 4px 8px; border-radius: 5px; font-size: 12px; font-weight: bold; margin-bottom: 8px; }
-    .option-btn { display: block; width: 100%; text-align: left; background: #ffffff; border: 1.5px solid #cbd5e1; padding: 11px; margin: 8px 0; border-radius: 8px; font-size: 15px; cursor: pointer; color: #1e293b; }
-    .option-btn:hover:not(:disabled) { background: #e2e8f0; }
-    .correct-opt { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d !important; font-weight: bold; }
-    .wrong-opt { background: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d !important; }
-    .explanation { display: none; background: #f0fdf4; border: 1px solid #86efac; padding: 14px; margin-top: 12px; border-radius: 8px; color: #1e293b; line-height: 1.6; font-size: 14px; }
-    .status-msg { font-weight: bold; font-size: 15px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #cbd5e1; }
-    .nav-row { display: none; justify-content: space-between; gap: 10px; margin-top: 15px; }
-    .nav-btn { flex: 1; padding: 12px; font-size: 15px; font-weight: bold; border-radius: 8px; border: none; cursor: pointer; background: #0f766e; color: white; }
-    .nav-btn:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
-    .summary-card { display: none; border: 2px solid #0f766e; background: #f0fdf4; padding: 20px; border-radius: 12px; text-align: center; margin-top: 20px; }
-    .summary-card h3 { color: #0f766e; margin-top: 0; }
-    .summary-score { font-size: 20px; font-weight: bold; color: #15803d; margin: 12px 0; }
-    .ehple-note { font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 15px; }
-    .disclaimer { text-align: center; font-size: 12px; color: #64748b; margin-top: 20px; line-height: 1.4; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <h2>💊 Pharmacy EHPLE (2008 - 2019 ዓ.ም)</h2>
-    <p style="text-align:center; font-size:14px; color:#475569;">ዓመተ ምህረት፣ ዙር (የጥዋት/የከሰዓት 100 ጥያቄ) እና ኮርስ ይምረጡ</p>
 
-    <label>1. ዓመተ ምህረት፣ ዙር እና ፈረቃ ይምረጡ (Year, Round & Session):</label>
-    <select id="sessionSelect">
-      <optgroup label="🆕 2019 ዓ.ም (ታህሳስ EHPLE - 200 ጥያቄ)">
-        <option value="2019_Tahsas_Morning">ታህሳስ 2019 ዓ.ም (ዙር 1) - ☀️ የጥዋት ፈተና (100 ጥያቄ)</option>
-        <option value="2019_Tahsas_Afternoon">ታህሳስ 2019 ዓ.ም (ዙር 1) - 🌤 የከሰዓት ፈተና (100 ጥያቄ)</option>
-      </optgroup>
-    </select>
 
-    <label>2. የEHPLE ኮርስ ይምረጡ (Course):</label>
-    <select id="courseSelect">
-      <option value="ALL">🌟 ሁሉም ኮርሶች (All EHPLE Courses)</option>
-      <option value="Pharmacology">Pharmacology & Therapeutics</option>
-      <option value="Clinical">Clinical Pharmacy & Care</option>
-      <option value="Pharmaceutics">Pharmaceutics & Manufacturing</option>
-      <option value="DSM">Drug Supply Management (DSM)</option>
-      <option value="MedChem">Medicinal Chemistry & Analysis</option>
-      <option value="Law">Pharmacy Law, Ethics & Social</option>
-    </select>
-
-    <button type="button" class="load-btn" id="loadBtn">🔍 ጥያቄዎችን አሳይ (Load EHPLE)</button>
-
-    <div class="score-panel" id="scorePanel">
-      <div class="panel-row">
-        <div style="font-weight:bold; font-size:15px;" id="scoreText">ውጤት (Score): 0 / 0</div>
-        <div style="font-size:14px; font-weight:bold;" id="progressText">ጥያቄ 1 / 1</div>
-      </div>
-      <div style="margin-top:8px;">
-        <span class="timer-badge" id="timerText">⏳ የEHPLE ሰዓት (2:05:00): 02:05:00</span>
-      </div>
-    </div>
-
-    <div id="quizArea"></div>
-
-    <div class="nav-row" id="navRow">
-      <button type="button" class="nav-btn" id="prevBtn">⬅️ Previous (ቀዳሚ)</button>
-      <button type="button" class="nav-btn" id="nextBtn">Next (ቀጣይ) ➡️</button>
-    </div>
-
-    <div class="summary-card" id="summaryCard">
-      <h3>🎉 የEHPLE ልምምዱ ተጠናቋል!</h3>
-      <div class="summary-score" id="finalScoreText">ጠቅላላ ውጤት: 0 / 0 (0%)</div>
-      <div class="ehple-note">
-        የEHPLE መመዘኛ ሰዓት፡ ለ100 ጥያቄ 125 ደቂቃ (2 ሰዓት ከ05 ደቂቃ) / ለእያንዳንዱ ጥያቄ 75 ሰከንድ
-      </div>
-      <button type="button" class="load-btn" id="restartBtn" style="margin-bottom:0;">🔄 እንደገና ይሞክሩ (Restart)</button>
-    </div>
-
-    <div class="disclaimer">
-      This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
-    </div>
-  </div>
-  <script>
-    const sessionSelect = document.getElementById("sessionSelect");
-    const rounds = [
-      { id: "Sene", label: "ሰኔ", num: "ዙር 3" },
-      { id: "Yekatit", label: "የካቲት", num: "ዙር 2" },
-      { id: "Tikimt", label: "ጥቅምት", num: "ዙር 1" }
-    ];
-    const shifts = [
-      { id: "Morning", label: "☀️ የጥዋት ፈተና (100 ጥያቄ)" },
-      { id: "Afternoon", label: "🌤 የከሰዓት ፈተና (100 ጥያቄ)" }
-    ];
-
-    for (let yr = 2018; yr >= 2008; yr--) {
-      const group = document.createElement("optgroup");
-      group.label = "📅 " + yr + " ዓ.ም (3 ዙር - 600 ጥያቄ)";
-      rounds.forEach(r => {
-        shifts.forEach(s => {
-          const opt = document.createElement("option");
-          opt.value = yr + "_" + r.id + "_" + s.id;
-          opt.textContent = r.label + " " + yr + " ዓ.ም (" + r.num + ") - " + s.label;
-          group.appendChild(opt);
-        });
-      });
-      sessionSelect.appendChild(group);
-    }
-
-    // 1. የጥዋት ፈተና ጥያቄዎች (Morning Session - ፈጽሞ ከከሰዓቱ ጋር የማይደጋገሙ)
-    const morningQuestions = [
-      {
-        course: "Pharmacology",
-        q: "[Morning] A 58-year-old male with chronic heart failure (HFrEF, LVEF 32%) and serum potassium 4.2 mEq/L [Normal: 3.5-5.0 mEq/L] is started on spironolactone. Which adverse effect requires closest laboratory monitoring?",
-        options: ["A) Hypokalemia", "B) Hyperkalemia", "C) Hypernatremia", "D) Hypoglycemia"],
-        correctIndex: 1,
-        allExplanations: [
-          "❌ <b>A) Hypokalemia (Incorrect):</b> Caused by loop/thiazide diuretics, whereas spironolactone spares potassium.",
-          "✅ <b>B) Hyperkalemia (Correct):</b> Aldosterone antagonism reduces renal potassium excretion, risking life-threatening hyperkalemia.",
-          "❌ <b>C) Hypernatremia (Incorrect):</b> Spironolactone promotes mild sodium excretion rather than retention.",
-          "❌ <b>D) Hypoglycemia (Incorrect):</b> Not a direct metabolic effect of mineralocorticoid receptor antagonists."
-        ]
-      },
-      {
-        course: "Clinical",
-        q: "[Morning] A 34-year-old female with newly diagnosed pulmonary tuberculosis (ALT: 24 U/L [Normal: 7-56 U/L]) develops orange-red discoloration of tears and urine after 3 days of RHZE therapy. What is the appropriate action?",
-        options: ["A) Discontinue Rifampicin immediately", "B) Reassure the patient that this is a harmless effect of Rifampicin", "C) Reduce Isoniazid dose by 50%", "D) Switch Pyrazinamide to Ethambutol"],
-        correctIndex: 1,
-        allExplanations: [
-          "❌ <b>A) Discontinue Rifampicin (Incorrect):</b> Stopping a core first-line anti-TB drug risks treatment failure.",
-          "✅ <b>B) Reassure the patient (Correct):</b> Rifampicin metabolites benignly color body fluids orange-red; counseling improves adherence.",
-          "❌ <b>C) Reduce Isoniazid dose (Incorrect):</b> Isoniazid does not cause fluid discoloration.",
-          "❌ <b>D) Switch Pyrazinamide (Incorrect):</b> Unnecessary regimen modification."
-        ]
-      },
-      {
-        course: "DSM",
-        q: "[Morning] In Ethiopian public health facilities, which IPLS tool is used by the pharmacy store manager to calculate resupply quantities every two months?",
-        options: ["A) Report and Requisition Form (RRF)", "B) Bin Card", "C) Patient Registration Book", "D) Model 22"],
-        correctIndex: 0,
-        allExplanations: [
-          "✅ <b>A) Report and Requisition Form (RRF) (Correct):</b> Sent bi-monthly to EPSS to report stock on hand and request resupply up to maximum stock level.",
-          "❌ <b>B) Bin Card (Incorrect):</b> Tracks individual shelf transactions rather than bi-monthly facility-wide resupply.",
-          "❌ <b>C) Patient Registration Book (Incorrect):</b> Records dispensing encounters at the dispensary.",
-          "❌ <b>D) Model 22 (Incorrect):</b> Used for issuing items internally rather than ordering from EPSS."
-        ]
-      },
-      {
-        course: "Pharmaceutics",
-        q: "[Morning] During sterile parenteral compounding, which filtration pore size is standard for removing bacteria from heat-labile solutions?",
-        options: ["A) 5.0 micrometers", "B) 1.2 micrometers", "C) 0.45 micrometers", "D) 0.22 micrometers"],
-        correctIndex: 3,
-        allExplanations: [
-          "❌ <b>A) 5.0 micrometers (Incorrect):</b> Used for filtering large glass particles from ampoules.",
-          "❌ <b>B) 1.2 micrometers (Incorrect):</b> Used for lipid emulsions and larger fungi/particulates.",
-          "❌ <b>C) 0.45 micrometers (Incorrect):</b> Clarifying filter that allows small bacteria like Pseudomonas to pass.",
-          "✅ <b>D) 0.22 micrometers (Correct):</b> Sterilizing-grade membrane filter capable of retaining bacteria."
-        ]
-      },
-      {
-        course: "MedChem",
-        q: "[Morning] Which structural modification in Amoxicillin compared to Ampicillin increases its oral bioavailability and reduces GI side effects?",
-        options: ["A) Addition of a para-hydroxyl group on the phenyl ring", "B) Methylation of the beta-lactam nitrogen", "C) Removal of the amino group", "D) Replacement of sulfur with oxygen"],
-        correctIndex: 0,
-        allExplanations: [
-          "✅ <b>A) Para-hydroxyl group (Correct):</b> Enhances peptide transporter (PEPT1) uptake in the small intestine, yielding ~90% oral absorption.",
-          "❌ <b>B) Methylation of beta-lactam nitrogen (Incorrect):</b> Would destroy antibacterial activity.",
-          "❌ <b>C) Removal of amino group (Incorrect):</b> Would revert spectrum back toward Penicillin G.",
-          "❌ <b>D) Replacement of sulfur with oxygen (Incorrect):</b> Describes oxapenams/clavulanic acid rather than amoxicillin."
-        ]
-      },
-      {
-        course: "Law",
-        q: "[Morning] Under EFDA pharmacy practice standards, which professional is legally authorized to dispense prescription-only medicines in a community pharmacy?",
-        options: ["A) Any pharmacy cashier", "B) Registered Pharmacist", "C) Nurse practitioner", "D) Laboratory technologist"],
-        correctIndex: 1,
-        allExplanations: [
-          "❌ <b>A) Pharmacy cashier (Incorrect):</b> Not licensed to handle or counsel on pharmaceuticals.",
-          "✅ <b>B) Registered Pharmacist (Correct):</b> Holds the legal license and clinical authority to dispense and verify prescriptions.",
-          "❌ <b>C) Nurse practitioner (Incorrect):</b> Not licensed to operate or dispense in a retail pharmacy.",
-          "❌ <b>D) Laboratory technologist (Incorrect):</b> Scope of practice is limited to diagnostic testing."
-        ]
-      }
-    ];
-
-    // 2. የከሰዓት ፈተና ጥያቄዎች (Afternoon Session - ሙሉ በሙሉ የተለዩ አዳዲስ ጥያቄዎች)
-    const afternoonQuestions = [
-      {
-        course: "Pharmacology",
-        q: "[Afternoon] A 46-year-old male on warfarin therapy (INR: 6.8 [Target: 2.0-3.0]) presents with minor epistaxis without major bleeding. Which reversal agent is indicated?",
-        options: ["A) Protamine sulfate", "B) Vitamin K1 (Phytonadione)", "C) Idarucizumab", "D) Tranexamic acid IV"],
-        correctIndex: 1,
-        allExplanations: [
-          "❌ <b>A) Protamine sulfate (Incorrect):</b> Reverses unfractionated heparin, not warfarin.",
-          "✅ <b>B) Vitamin K1 (Correct):</b> Restores hepatic synthesis of clotting factors II, VII, IX, and X inhibited by warfarin.",
-          "❌ <b>C) Idarucizumab (Incorrect):</b> Specific reversal agent for dabigatran.",
-          "❌ <b>D) Tranexamic acid (Incorrect):</b> Antifibrinolytic agent that does not correct elevated INR."
-        ]
-      },
-      {
-        course: "Clinical",
-        q: "[Afternoon] A 62-year-old female with diabetic ketoacidosis has blood glucose 460 mg/dL [Normal: 70-99 mg/dL] and serum potassium 3.1 mEq/L [Normal: 3.5-5.0 mEq/L]. What must be administered BEFORE starting IV regular insulin?",
-        options: ["A) Sodium bicarbonate IV", "B) Potassium chloride (KCl) replacement", "C) Calcium gluconate", "D) Furosemide 40 mg IV"],
-        correctIndex: 1,
-        allExplanations: [
-          "❌ <b>A) Sodium bicarbonate (Incorrect):</b> Reserved only for severe acidosis (pH < 6.9) and worsens hypokalemia.",
-          "✅ <b>B) Potassium chloride replacement (Correct):</b> Insulin drives potassium into cells; starting insulin when K+ < 3.3 mEq/L causes fatal arrhythmias.",
-          "❌ <b>C) Calcium gluconate (Incorrect):</b> Used to stabilize myocardium in hyperkalemia, not hypokalemia.",
-          "❌ <b>D) Furosemide (Incorrect):</b> Worsens dehydration and further lowers potassium."
-        ]
-      },
-      {
-        course: "DSM",
-        q: "[Afternoon] Which inventory management method prioritizes dispensing medicines with the earliest expiration date first, regardless of when they were received?",
-        options: ["A) FIFO (First-In, First-Out)", "B) FEFO (First-Expiry, First-Out)", "C) LIFO (Last-In, First-Out)", "D) ABC Analysis"],
-        correctIndex: 1,
-        allExplanations: [
-          "❌ <b>A) FIFO (Incorrect):</b> Relies on arrival date; newer stock might have a shorter expiry date.",
-          "✅ <b>B) FEFO (Correct):</b> Prevents wastage and expiry in pharmacy stores by issuing shortest-dated stock first.",
-          "❌ <b>C) LIFO (Incorrect):</b> Unsuitable for pharmaceuticals due to high risk of expiry.",
-          "❌ <b>D) ABC Analysis (Incorrect):</b> Classifies items by annual consumption value rather than expiry."
-        ]
-      },
-      {
-        course: "Pharmaceutics",
-        q: "[Afternoon] Which suspension defect occurs when dispersed solid particles settle tightly at the bottom of the bottle and cannot be redispersed upon shaking?",
-        options: ["A) Flocculation", "B) Caking", "C) Creaming", "D) Phase inversion"],
-        correctIndex: 1,
-        allExplanations: [
-          "❌ <b>A) Flocculation (Incorrect):</b> Loose aggregation of particles that redisperses easily upon gentle shaking.",
-    let currentQuestions = [];
+let currentQuestions = [];
     let currentIdx = 0;
     let userAnswers = [];
     let timerInterval = null;
@@ -258,7 +22,7 @@
       timerEl.classList.remove("timer-danger");
       timerEl.textContent = "⏳ የEHPLE ሰዓት (2:05:00): " + formatEHPLETime(remainingSeconds);
 
-      timerInterval = setInterval(() => {
+      timerInterval = setInterval(function() {
         remainingSeconds--;
         if (remainingSeconds <= 300) timerEl.classList.add("timer-danger");
         if (remainingSeconds <= 0) {
@@ -275,9 +39,9 @@
 
     function getScore() {
       let s = 0;
-      userAnswers.forEach((ans, idx) => {
-        if (ans !== null && ans === currentQuestions[idx].correctIndex) s++;
-      });
+      for (let i = 0; i < userAnswers.length; i++) {
+        if (userAnswers[i] !== null && userAnswers[i] === currentQuestions[i].correctIndex) s++;
+      }
       return s;
     }
 
@@ -328,7 +92,7 @@
       expBody.innerHTML = item.allExplanations.join("<br><br>");
       expDiv.appendChild(expBody);
 
-      item.options.forEach((opt, optIdx) => {
+      item.options.forEach(function(opt, optIdx) {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "option-btn";
@@ -345,7 +109,7 @@
           userAnswers[currentIdx] = optIdx;
           updateHeaderStats();
           renderCurrentQuestion();
-          if (userAnswers.every(a => a !== null)) finishExam();
+          if (userAnswers.every(function(a) { return a !== null; })) finishExam();
         };
         card.appendChild(btn);
       });
@@ -376,7 +140,7 @@
       const isAfternoon = selectedSession.includes("Afternoon");
       const sourcePool = isAfternoon ? afternoonQuestions : morningQuestions;
 
-      currentQuestions = sourcePool.filter(item => selectedCourse === "ALL" || item.course === selectedCourse);
+      currentQuestions = sourcePool.filter(function(item) { return selectedCourse === "ALL" || item.course === selectedCourse; });
       currentIdx = 0;
       userAnswers = new Array(currentQuestions.length).fill(null);
       document.getElementById("summaryCard").style.display = "none";
@@ -386,12 +150,10 @@
       renderCurrentQuestion();
     }
 
-    document.getElementById("prevBtn").addEventListener("click", () => { if (currentIdx > 0) { currentIdx--; renderCurrentQuestion(); } });
-    document.getElementById("nextBtn").addEventListener("click", () => { if (currentIdx < currentQuestions.length - 1) { currentIdx++; renderCurrentQuestion(); } else { finishExam(); } });
+    document.getElementById("prevBtn").addEventListener("click", function() { if (currentIdx > 0) { currentIdx--; renderCurrentQuestion(); } });
+    document.getElementById("nextBtn").addEventListener("click", function() { if (currentIdx < currentQuestions.length - 1) { currentIdx++; renderCurrentQuestion(); } else { finishExam(); } });
     document.getElementById("loadBtn").addEventListener("click", loadQuestions);
     document.getElementById("restartBtn").addEventListener("click", loadQuestions);
   </script>
 </body>
 </html>
-
-          
