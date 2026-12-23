@@ -193,3 +193,85 @@
     }
   </style>
 </head>
+
+  <body>
+  <div class="container">
+    <h2>💊 Pharmacy EHPLE (2008 - 2019 ዓ.ም)</h2>
+    <p style="text-align:center; font-size:14px; color:#475569;">
+      ዓመተ ምህረት፣ ዙር (የጥዋት/የከሰዓት 100 ጥያቄ) እና ኮርስ ይምረጡ
+    </p>
+
+    <label>1. ዓመተ ምህረት፣ ዙር እና ፈረቃ ይምረጡ (Year, Round & Session):</label>
+    <select id="sessionSelect">
+      <optgroup label="🆕 2019 ዓ.ም (ታህሳስ EHPLE - 200 ጥያቄ)">
+        <option value="2019_Tahsas_Morning">
+          ታህሳስ 2019 ዓ.ም (ዙር 1) - ☀️ የጥዋት ፈተና (100 ጥያቄ)
+        </option>
+        <option value="2019_Tahsas_Afternoon">
+          ታህሳስ 2019 ዓ.ም (ዙር 1) - 🌤 የከሰዓት ፈተና (100 ጥያቄ)
+        </option>
+      </optgroup>
+    </select>
+
+    <label>2. የEHPLE ኮርስ ይምረጡ (Course):</label>
+    <select id="courseSelect">
+      <option value="ALL">🌟 ሁሉም ኮርሶች (All 100 EHPLE Questions)</option>
+      <option value="PatientCare">Patient Care & Laboratory Case Study</option>
+      <option value="FirstLine">First-Line Drugs & Therapeutics</option>
+      <option value="PharmacyPractice">Pharmacy Practice & Dispensing</option>
+      <option value="Calculations">Dose & Pharmaceutical Calculations</option>
+      <option value="Pharmacology">Pharmacology & Clinical Care</option>
+      <option value="Pharmaceutics">Pharmaceutics & Manufacturing</option>
+      <option value="DSM">Drug Supply Management (DSM)</option>
+      <option value="MedChem">Medicinal Chemistry & Analysis</option>
+      <option value="Law">Pharmacy Law, Ethics & Social</option>
+    </select>
+
+    <button type="button" class="load-btn" id="loadBtn">
+      🔍 ጥያቄዎችን አሳይ (Load EHPLE)
+    </button>
+
+    <div class="score-panel" id="scorePanel">
+      <div class="panel-row">
+        <div style="font-weight:bold; font-size:15px;" id="scoreText">
+          ውጤት (Score): 0 / 100
+        </div>
+        <div style="font-size:14px; font-weight:bold;" id="progressText">
+          ጥያቄ 1 / 100
+        </div>
+      </div>
+      <div style="margin-top:8px;">
+        <span class="timer-badge" id="timerText">
+          ⏳ የEHPLE ሰዓት (2:05:00): 02:05:00
+        </span>
+      </div>
+    </div>
+
+    <div id="quizArea"></div>
+
+    <div class="nav-row" id="navRow">
+      <button type="button" class="nav-btn" id="prevBtn">
+        ⬅️ Previous (ቀዳሚ)
+      </button>
+      <button type="button" class="nav-btn" id="nextBtn">
+        Next (ቀጣይ) ➡️
+      </button>
+    </div>
+
+    <div class="summary-card" id="summaryCard">
+      <h3>🎉 የEHPLE ልምምዱ ተጠናቋል!</h3>
+      <div class="summary-score" id="finalScoreText">
+        ጠቅላላ ውጤት: 0 / 100 (0%)
+      </div>
+      <div class="ehple-note">
+        የEHPLE መመዘኛ ሰዓት፡ ለ100 ጥያቄ 125 ደቂቃ (2 ሰዓት ከ05 ደቂቃ) / ለእያንዳንዱ ጥያቄ 75 ሰከንድ
+      </div>
+      <button type="button" class="load-btn" id="restartBtn" style="margin-bottom:0;">
+        🔄 እንደገና ይሞክሩ (Restart)
+      </button>
+    </div>
+
+    <div class="disclaimer">
+      This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
+    </div>
+  </div>
