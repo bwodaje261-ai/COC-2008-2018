@@ -5,7 +5,7 @@ export default {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pharmacy COC (2008 - 2018 E.C.)</title>
+  <title>Pharmacy COC (2008 - 2018 ዓ.ም)</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -33,24 +33,22 @@ export default {
       margin-top: 12px;
       margin-bottom: 5px;
     }
-    select, button {
+    select, .load-btn {
       width: 100%;
       padding: 12px;
-      font-size: 16px;
+      font-size: 15px;
       border-radius: 8px;
       border: 1px solid #cbd5e1;
       margin-bottom: 12px;
       box-sizing: border-box;
+      background: #ffffff;
     }
-    button {
+    .load-btn {
       background: #0f766e;
       color: white;
       font-weight: bold;
       border: none;
       cursor: pointer;
-    }
-    button:hover {
-      background: #115e59;
     }
     .card {
       background: #f8fafc;
@@ -59,26 +57,63 @@ export default {
       margin-top: 15px;
       border-radius: 8px;
     }
-    .option {
-      display: block;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      padding: 10px;
-      margin: 8px 0;
-      border-radius: 6px;
-      cursor: pointer;
+    .badge {
+      display: inline-block;
+      background: #ccfbf1;
+      color: #0f766e;
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 8px;
     }
-    .option:hover {
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      padding: 11px;
+      margin: 8px 0;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      color: #1e293b;
+    }
+    .option-btn:hover:not(:disabled) {
       background: #e2e8f0;
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .correct-opt {
+      background: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #14532d !important;
+      font-weight: bold;
+    }
+    .wrong-opt {
+      background: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
     }
     .explanation {
       display: none;
-      background: #ecfdf5;
-      border: 1px solid #10b981;
-      padding: 12px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      padding: 14px;
       margin-top: 12px;
       border-radius: 8px;
-      color: #065f46;
+      color: #1e293b;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .status-msg {
+      font-weight: bold;
+      font-size: 15px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
     }
   </style>
 </head>
@@ -86,22 +121,66 @@ export default {
   <div class="container">
     <h2>💊 Pharmacy COC (2008 - 2018 ዓ.ም)</h2>
     <p style="text-align:center; font-size:14px; color:#475569;">
-      ዓመተ ምህረት እና ኮርስ መርጠው ጥያቄዎችን ከነሙሉ ማብራሪያቸው ይለማመዱ
+      ወር፣ ዓመተ ምህረት እና ኮርስ መርጠው መልስዎን ይሞክሩ
     </p>
 
-    <label>1. ዓመተ ምህረት ይምረጡ (Year):</label>
-    <select id="yearSelect">
-      <option value="2018">2018 ዓ.ም (E.C.)</option>
-      <option value="2017">2017 ዓ.ም (E.C.)</option>
-      <option value="2016">2016 ዓ.ም (E.C.)</option>
-      <option value="2015">2015 ዓ.ም (E.C.)</option>
-      <option value="2014">2014 ዓ.ም (E.C.)</option>
-      <option value="2013">2013 ዓ.ም (E.C.)</option>
-      <option value="2012">2012 ዓ.ም (E.C.)</option>
-      <option value="2011">2011 ዓ.ም (E.C.)</option>
-      <option value="2010">2010 ዓ.ም (E.C.)</option>
-      <option value="2009">2009 ዓ.ም (E.C.)</option>
-      <option value="2008">2008 ዓ.ም (E.C.)</option>
+    <label>1. ዓመተ ምህረት እና ወር ይምረጡ (Year & Month):</label>
+    <select id="sessionSelect">
+      <optgroup label="📅 2018 ዓ.ም (3 ዙር)">
+        <option value="2018_Sene">ሰኔ 2018 ዓ.ም (ዙር 3)</option>
+        <option value="2018_Yekatit">የካቲት 2018 ዓ.ም (ዙር 2)</option>
+        <option value="2018_Tikimt">ጥቅምት 2018 ዓ.ም (ዙር 1)</option>
+      </optgroup>
+      <optgroup label="📅 2017 ዓ.ም (3 ዙር)">
+        <option value="2017_Sene">ሰኔ 2017 ዓ.ም (ዙር 3)</option>
+        <option value="2017_Yekatit">የካቲት 2017 ዓ.ም (ዙር 2)</option>
+        <option value="2017_Tikimt">ጥቅምት 2017 ዓ.ም (ዙር 1)</option>
+      </optgroup>
+      <optgroup label="📅 2016 ዓ.ም (3 ዙር)">
+        <option value="2016_Sene">ሰኔ 2016 ዓ.ም (ዙር 3)</option>
+        <option value="2016_Yekatit">የካቲት 2016 ዓ.ም (ዙር 2)</option>
+        <option value="2016_Tikimt">ጥቅምት 2016 ዓ.ም (ዙር 1)</option>
+      </optgroup>
+      <optgroup label="📅 2015 ዓ.ም (3 ዙር)">
+        <option value="2015_Sene">ሰኔ 2015 ዓ.ም (ዙር 3)</option>
+        <option value="2015_Yekatit">የካቲት 2015 ዓ.ም (ዙር 2)</option>
+        <option value="2015_Tikimt">ጥቅምት 2015 ዓ.ም (ዙር 1)</option>
+      </optgroup>
+      <optgroup label="📅 2014 ዓ.ም (3 ዙር)">
+        <option value="2014_Sene">ሰኔ 2014 ዓ.ም (ዙር 3)</option>
+        <option value="2014_Yekatit">የካቲት 2014 ዓ.ም (ዙር 2)</option>
+        <option value="2014_Tikimt">ጥቅምት 2014 ዓ.ም (ዙር 1)</option>
+      </optgroup>
+      <optgroup label="📅 2013 ዓ.ም (3 ዙር)">
+        <option value="2013_Sene">ሰኔ 2013 ዓ.ም (ዙር 3)</option>
+        <option value="2013_Yekatit">የካቲት 2013 ዓ.ም (ዙር 2)</option>
+        <option value="2013_Tikimt">ጥቅምት 2013 ዓ.ም (ዙር 1)</option>
+      </optgroup>
+      <optgroup label="📅 2012 ዓ.ም (3 ዙር)">
+        <option value="2012_Sene">ሰኔ 2012 ዓ.ም (ዙር 3)</option>
+        <option value="2012_Yekatit">የካቲት 2012 ዓ.ም (ዙር 2)</option>
+        <option value="2012_Tikimt">ጥቅምት 2012 ዓ.ም (ዙር 1)</option>
+      </optgroup>
+      <optgroup label="📅 2011 ዓ.ም (3 ዙር)">
+        <option value="2011_Sene">ሰኔ 2011 ዓ.ም (ዙር 3)</option>
+        <option value="2011_Yekatit">የካቲት 2011 ዓ.ም (ዙር 2)</option>
+        <option value="2011_Tikimt">ጥቅምት 2011 ዓ.ም (ዙር 1)</option>
+      </optgroup>
+      <optgroup label="📅 2010 ዓ.ም (3 ዙር)">
+        <option value="2010_Sene">ሰኔ 2010 ዓ.ም (ዙር 3)</option>
+        <option value="2010_Yekatit">የካቲት 2010 ዓ.ም (ዙር 2)</option>
+        <option value="2010_Tikimt">ጥቅምት 2010 ዓ.ም (ዙር 1)</option>
+      </optgroup>
+      <optgroup label="📅 2009 ዓ.ም (3 ዙር)">
+        <option value="2009_Sene">ሰኔ 2009 ዓ.ም (ዙር 3)</option>
+        <option value="2009_Yekatit">የካቲት 2009 ዓ.ም (ዙር 2)</option>
+        <option value="2009_Tikimt">ጥቅምት 2009 ዓ.ም (ዙር 1)</option>
+      </optgroup>
+      <optgroup label="📅 2008 ዓ.ም (3 ዙር)">
+        <option value="2008_Sene">ሰኔ 2008 ዓ.ም (ዙር 3)</option>
+        <option value="2008_Yekatit">የካቲት 2008 ዓ.ም (ዙር 2)</option>
+        <option value="2008_Tikimt">ጥቅምት 2008 ዓ.ም (ዙር 1)</option>
+      </optgroup>
     </select>
 
     <label>2. ኮርስ ይምረጡ (Course):</label>
@@ -114,7 +193,7 @@ export default {
       <option value="Law">Pharmacy Law, Ethics & Social</option>
     </select>
 
-    <button onclick="loadQuestions()">🔍 ጥያቄዎችን አሳይ (Load Questions)</button>
+    <button class="load-btn" onclick="loadQuestions()">🔍 ጥያቄዎችን አሳይ (Load Exam)</button>
 
     <div id="quizArea"></div>
   </div>
@@ -122,135 +201,58 @@ export default {
   <script>
     const examBank = [
       {
-        year: "2018",
+        session: "2018_Sene",
         course: "Pharmacology",
-        q: "A 55-year-old patient with hypertension and type 2 diabetes (Serum Creatinine: 1.9 mg/dL [Normal: 0.7-1.3 mg/dL], eGFR: 38 mL/min) is prescribed an antihypertensive agent to slow diabetic nephropathy. Which drug is preferred?",
+        q: "A 55-year-old male with hypertension and type 2 diabetes (Serum Creatinine: 1.9 mg/dL [Normal: 0.7-1.3 mg/dL], eGFR: 38 mL/min) needs an antihypertensive agent to slow diabetic nephropathy. Which drug is first-line?",
         options: [
           "A) Enalapril",
           "B) Atenolol",
           "C) Hydrochlorothiazide",
           "D) Nifedipine"
         ],
-        ans: "A) Enalapril",
-        exp: "ACE inhibitors (like Enalapril) dilate the efferent glomerular arteriole, reducing intraglomerular pressure and proteinuria, making them first-line for diabetic nephropathy."
+        correctIndex: 0,
+        allExplanations: [
+          "✅ <b>A) Enalapril (Correct):</b> ACE inhibitors dilate the efferent glomerular arteriole, decreasing intraglomerular pressure and proteinuria, making them first-line to slow diabetic nephropathy.",
+          "❌ <b>B) Atenolol (Incorrect):</b> Beta-blockers do not provide specific renoprotection in diabetes and can mask hypoglycemia symptoms.",
+          "❌ <b>C) Hydrochlorothiazide (Incorrect):</b> Thiazide diuretics lose effectiveness when eGFR falls below 30–40 mL/min and do not reduce proteinuria.",
+          "❌ <b>D) Nifedipine (Incorrect):</b> Dihydropyridine calcium channel blockers dilate the afferent arteriole, which may worsen glomerular hyperfiltration if used without an ACE inhibitor."
+        ]
       },
       {
-        year: "2018",
+        session: "2018_Yekatit",
         course: "Clinical",
-        q: "A 32-year-old pregnant woman at 24 weeks gestation presents with uncomplicated urinary tract infection (UTI). Which antibiotic is safest and recommended?",
+        q: "A 28-year-old pregnant woman at 22 weeks gestation presents with uncomplicated urinary tract infection (UTI). Which antibiotic is safest?",
         options: [
           "A) Ciprofloxacin",
           "B) Doxycycline",
           "C) Amoxicillin-Clavulanate",
           "D) Trimethoprim-Sulfamethoxazole"
         ],
-        ans: "C) Amoxicillin-Clavulanate",
-        exp: "Beta-lactams (Amoxicillin-Clavulanate, Cephalexin) are safe in all trimesters of pregnancy. Fluoroquinolones and tetracyclines are contraindicated."
+        correctIndex: 2,
+        allExplanations: [
+          "❌ <b>A) Ciprofloxacin (Incorrect):</b> Fluoroquinolones are avoided in pregnancy due to potential cartilage and joint toxicity in the developing fetus.",
+          "❌ <b>B) Doxycycline (Incorrect):</b> Tetracyclines cross the placenta and cause permanent fetal tooth discoloration and inhibition of bone growth.",
+          "✅ <b>C) Amoxicillin-Clavulanate (Correct):</b> Beta-lactam antibiotics are safe throughout all trimesters of pregnancy for treating uncomplicated UTIs.",
+          "❌ <b>D) Trimethoprim-Sulfamethoxazole (Incorrect):</b> Avoided in the 1st trimester (folate antagonism/neural tube defects) and near term (risk of neonatal kernicterus)."
+        ]
       },
       {
-        year: "2017",
+        session: "2018_Tikimt",
         course: "DSM",
-        q: "In the Ethiopian Integrated Pharmaceutical Logistics System (IPLS), which bin card color is typically used to track stock balances at health facilities?",
+        q: "In the Ethiopian Integrated Pharmaceutical Logistics System (IPLS), which document is kept directly with the medicine on the shelf to track stock balances?",
         options: [
-          "A) Red",
-          "B) White or Blue",
-          "C) Yellow",
-          "D) Black"
+          "A) Stock Record Card",
+          "B) Bin Card",
+          "C) IFRR Form",
+          "D) Model 19"
         ],
-        ans: "B) White or Blue",
-        exp: "Under IPLS, standard Bin Cards (often white/blue) are kept with the product on the shelf to record every receipt, issue, and current stock balance."
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) Stock Record Card (Incorrect):</b> Kept in the store manager's office/desk rather than physically on the shelf with the product.",
+          "✅ <b>B) Bin Card (Correct):</b> Kept directly on the shelf next to each pharmaceutical item to record every receipt, issue, loss/adjustment, and current balance.",
+          "❌ <b>C) IFRR Form (Incorrect):</b> Internal Facility Report and Resupply form is used by dispensing units to report consumption and request stock from the store.",
+          "❌ <b>D) Model 19 (Incorrect):</b> A government financial receiving voucher used when items are officially received into the institution."
+        ]
       },
       {
-        year: "2016",
-        course: "Pharmaceutics",
-        q: "Which excipient is added to a tablet formulation primarily to promote breakup of the tablet into smaller fragments in aqueous gastrointestinal fluid?",
-        options: [
-          "A) Magnesium stearate",
-          "B) Sodium starch glycolate",
-          "C) Lactose",
-          "D) Talc"
-        ],
-        ans: "B) Sodium starch glycolate",
-        exp: "Sodium starch glycolate is a super-disintegrant that swells rapidly upon contact with water, breaking the tablet apart to enhance dissolution."
-      },
-      {
-        year: "2015",
-        course: "MedChem",
-        q: "Which structural feature of Penicillin G is responsible for its susceptibility to acid-catalyzed hydrolysis in the stomach?",
-        options: [
-          "A) The thiazolidine ring",
-          "B) The strained beta-lactam ring and benzyl side chain",
-          "C) The carboxylic acid group",
-          "D) The aromatic phenyl ring"
-        ],
-        ans: "B) The strained beta-lactam ring and benzyl side chain",
-        exp: "The electron-rich carbonyl oxygen of the benzylamide side chain attacks the strained beta-lactam ring under acidic conditions, inactivating Penicillin G."
-      },
-      {
-        year: "2014",
-        course: "Law",
-        q: "According to the Ethiopian Food and Drug Authority (EFDA) regulations, narcotic drugs must be stored in:",
-        options: [
-          "A) Regular open shelves",
-          "B) A double-locked metal cabinet",
-          "C) The refrigerator",
-          "D) The dispensing counter drawer"
-        ],
-        ans: "B) A double-locked metal cabinet",
-        exp: "EFDA regulations mandate strict security for narcotic and psychotropic substances, requiring storage in a securely fixed, double-locked cabinet."
-      }
-    ];
-
-    function loadQuestions() {
-      const y = document.getElementById("yearSelect").value;
-      const c = document.getElementById("courseSelect").value;
-      const area = document.getElementById("quizArea");
-      area.innerHTML = "";
-
-      const filtered = examBank.filter(item => item.year === y && item.course === c);
-      const listToShow = filtered.length > 0 ? filtered : examBank.filter(item => item.course === c);
-
-      if (listToShow.length === 0) {
-        area.innerHTML = "<div class='card'>ለዚህ ምርጫ ጥያቄ በመጨመር ላይ ነው።</div>";
-        return;
-      }
-
-      listToShow.forEach((item, index) => {
-        let optsHtml = "";
-        item.options.forEach(opt => {
-          optsHtml += \`<div class="option" onclick="showExp(\${index})">\${opt}</div>\`;
-        });
-
-        area.innerHTML += \`
-          <div class="card">
-            <strong>📌 COC \${y} ዓ.ም | \${c}</strong>
-            <p>\${item.q}</p>
-            \${optsHtml}
-            <button style="margin-top:8px; background:#0284c7;" onclick="showExp(\${index})">
-              📖 መልስ እና ማብራሪያ እይ (Show Answer)
-            </button>
-            <div class="explanation" id="exp-\${index}">
-              <strong>✅ ትክክለኛ መልስ: \${item.ans}</strong><br><br>
-              <strong>📖 ሙሉ ማብራሪያ:</strong> \${item.exp}
-            </div>
-          </div>
-        \`;
-      });
-    }
-
-    window.onload = loadQuestions;
-  </script>
-  <script>
-    function showExp(idx) {
-      const el = document.getElementById("exp-" + idx);
-      el.style.display = el.style.display === "block" ? "none" : "block";
-    }
-  </script>
-</body>
-</html>`;
-
-    return new Response(html, {
-      headers: { "Content-Type": "text/html; charset=UTF-8" }
-    });
-  }
-};
+        session: "2017_Sene",
