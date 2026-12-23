@@ -275,3 +275,80 @@
       This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
     </div>
   </div>
+
+      <script>
+    const sessionSelect = document.getElementById("sessionSelect");
+    const rounds = [
+      { id: "Sene", label: "ሰኔ", num: "ዙር 3" },
+      { id: "Yekatit", label: "የካቲት", num: "ዙር 2" },
+      { id: "Tikimt", label: "ጥቅምት", num: "ዙር 1" }
+    ];
+    const shifts = [
+      { id: "Morning", label: "☀️ የጥዋት ፈተና (100 ጥያቄ)" },
+      { id: "Afternoon", label: "🌤 የከሰዓት ፈተና (100 ጥያቄ)" }
+    ];
+
+    for (let yr = 2018; yr >= 2008; yr--) {
+      const group = document.createElement("optgroup");
+      group.label = "📅 " + yr + " ዓ.ም (3 ዙር - 600 ጥያቄ)";
+      for (let i = 0; i < rounds.length; i++) {
+        for (let j = 0; j < shifts.length; j++) {
+          const opt = document.createElement("option");
+          opt.value = yr + "_" + rounds[i].id + "_" + shifts[j].id;
+          opt.textContent = rounds[i].label + " " + yr + " ዓ.ም (" + rounds[i].num + ") - " + shifts[j].label;
+          group.appendChild(opt);
+        }
+      }
+      sessionSelect.appendChild(group);
+    }
+
+    const blueprintQuestions = [
+      {
+        course: "PatientCare",
+        q: "A 54-year-old male presents with fatigue and dark urine. Lab results: AST 245 U/L [Normal: 8-48 U/L], ALT 310 U/L [Normal: 7-55 U/L], Total Bilirubin 3.8 mg/dL [Normal: 0.1-1.2 mg/dL], Serum Creatinine 0.9 mg/dL [Normal: 0.7-1.3 mg/dL]. He takes Atorvastatin 40 mg, Metformin 1000 mg, Lisinopril 10 mg, and Aspirin 81 mg. Which drug must be discontinued immediately?",
+        options: ["A) Metformin", "B) Atorvastatin", "C) Lisinopril", "D) Aspirin"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) Metformin:</b> መልስ ያልሆነበት ምክንያት፡ የኩላሊት ስራው (SCr 0.9) ጤናማ ስለሆነ ቀጥተኛ የጉበት መርዝነት አያመጣም። <br>🔹 <b>ተግባር (Role):</b> First-line biguanide for Type 2 Diabetes that decreases hepatic glucose production.",
+          "✅ <b>B) Atorvastatin:</b> ትክክለኛ መልስ፡ የጉበት ኢንዛይሞች (AST/ALT) ከመደበኛው በ3 እጥፍ በላይ ስለጨመሩ ስታቲን ወዲያውኑ መቆም አለበት። <br>🔹 <b>ተግባር (Role):</b> HMG-CoA reductase inhibitor used to lower LDL cholesterol and prevent cardiovascular events.",
+          "❌ <b>C) Lisinopril:</b> መልስ ያልሆነበት ምክንያት፡ ዋና ጉዳቱ ደረቅ ሳልና ፖታስየም መጨመር እንጂ ይህን የመሰለ ሄፓታይተስ አይደለም። <br>🔹 <b>ተግባር (Role):</b> ACE inhibitor used for hypertension, heart failure, and diabetic nephropathy.",
+          "❌ <b>D) Aspirin:</b> መልስ ያልሆነበት ምክንያት፡ በዝቅተኛ መጠን (81 mg) ለጨጓራ መቆጣት እንጂ ለከፍተኛ የጉበት ኢንዛይም መጨመር ተጠያቂ አይደለም። <br>🔹 <b>ተግባር (Role):</b> Antiplatelet agent (COX-1 inhibitor) used for secondary prevention of MI and stroke."
+        ]
+      },
+      {
+        course: "PatientCare",
+        q: "A 65-year-old female with atrial fibrillation taking Warfarin presents with gum bleeding. Lab results: INR 7.4 [Target: 2.0-3.0], Hemoglobin 11.8 g/dL [Normal: 12.0-15.5 g/dL], Platelets 220,000/µL [Normal: 150,000-450,000/µL]. What is the most appropriate intervention?",
+        options: ["A) Protamine sulfate IV", "B) Hold Warfarin and give oral Vitamin K1", "C) Administer Enoxaparin SC", "D) Give Tranexamic acid alone"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) Protamine sulfate:</b> መልስ ያልሆነበት ምክንያት፡ ይህ ሄፓሪንን እንጂ ዋርፋሪንን አያረክስም። <br>🔹 <b>ተግባር (Role):</b> Specific antidote that binds and neutralizes Unfractionated Heparin (UFH).",
+          "✅ <b>B) Hold Warfarin & oral Vitamin K1:</b> ትክክለኛ መልስ፡ INR > 5.0 ሆኖ ቀላል ደም መፍሰስ ሲኖር ዋርፋሪን ቆሞ ቫይታሚን K1 ይሰጣል። <br>🔹 <b>ተግባር (Role):</b> Restores hepatic synthesis of vitamin K-dependent clotting factors II, VII, IX, and X.",
+          "❌ <b>C) Enoxaparin SC:</b> መልስ ያልሆነበት ምክንያት፡ ደም መፍሰሱን በማባባስ ለህይወት አስጊ ያደርገዋል። <br>🔹 <b>ተግባር (Role):</b> Low-molecular-weight heparin (LMWH) used for DVT/PE prophylaxis and treatment.",
+          "❌ <b>D) Tranexamic acid:</b> መልስ ያልሆነበት ምክንያት፡ የINR መጠንን ወደ መደበኛው አይመልስም። <br>🔹 <b>ተግባር (Role):</b> Antifibrinolytic agent that inhibits plasminogen activation during heavy bleeding."
+        ]
+      },
+      {
+        course: "FirstLine",
+        q: "According to Ethiopian Standard Treatment Guidelines (STG), what is the first-line empiric antibiotic regimen for an otherwise healthy outpatient adult diagnosed with Community-Acquired Pneumonia (CAP)?",
+        options: ["A) Amoxicillin 1 g PO TID", "B) Ciprofloxacin 500 mg PO BID", "C) Gentamicin 80 mg IV TID", "D) Vancomycin 1 g IV BID"],
+        correctIndex: 0,
+        allExplanations: [
+          "✅ <b>A) Amoxicillin:</b> ትክክለኛ መልስ፡ በኢትዮጵያ STG መሰረት ጤናማ ለሆነ አዋቂ CAP ታካሚ የመጀመሪያ ምርጫ (First-line) አሞክሲሲሊን ነው። <br>🔹 <b>ተግባር (Role):</b> Broad-spectrum aminopenicillin targeting Streptococcus pneumoniae in outpatient CAP.",
+          "❌ <b>B) Ciprofloxacin:</b> መልስ ያልሆነበት ምክንያት፡ ሲፕሮፍሎክሳሲን የሳንባ ምች አምጪውን (S. pneumoniae) በደንብ አይሸፍንም። <br>🔹 <b>ተግባር (Role):</b> Fluoroquinolone primarily used for Gram-negative UTIs, typhoid fever, and GI infections.",
+          "❌ <b>C) Gentamicin:</b> መልስ ያልሆነበት ምክንያት፡ ለአናይሮቢክና ለሳንባ ምች ባክቴሪያዎች የመጀመሪያ ምርጫ አይደለም። <br>🔹 <b>ተግባር (Role):</b> Aminoglycoside antibiotic reserved for severe aerobic Gram-negative sepsis.",
+          "❌ <b>D) Vancomycin:</b> መልስ ያልሆነበት ምክንያት፡ ለተመላላሽ ታካሚ ሳይሆን ለከባድ MRSA ኢንፌክሽን ብቻ የሚያገለግል ነው። <br>🔹 <b>ተግባር (Role):</b> Glycopeptide antibiotic reserved for Methicillin-Resistant Staphylococcus aureus (MRSA)."
+        ]
+      },
+      {
+        course: "FirstLine",
+        q: "A 42-year-old Black African male with no diabetes or kidney disease is newly diagnosed with Stage 1 Hypertension (BP 148/94 mmHg). Which class is recommended as first-line monotherapy?",
+        options: ["A) Beta-blocker (Atenolol)", "B) Calcium Channel Blocker (Amlodipine)", "C) Alpha-blocker (Prazosin)", "D) Loop diuretic (Furosemide)"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) Atenolol:</b> መልስ ያልሆነበት ምክንያት፡ የልብ ድካም ከሌለ በስተቀር ለደም ግፊት የመጀመሪያ ምርጫ አይደለም። <br>🔹 <b>ተግባር (Role):</b> Cardioselective beta-1 blocker used for angina, post-MI, and heart rate control.",
+          "✅ <b>B) Amlodipine:</b> ትክክለኛ መልስ፡ ለጥቁር አፍሪካውያን ታካሚዎች CCB (Amlodipine) ወይም Thiazide የመጀመሪያ ምርጫ (First-line) ናቸው። <br>🔹 <b>ተግባር (Role):</b> Dihydropyridine calcium channel blocker that relaxes arterial smooth muscle to lower BP.",
+          "❌ <b>C) Prazosin:</b> መልስ ያልሆነበት ምክንያት፡ ድንገተኛ የግፊት መውደቅ (Orthostatic hypotension) ስለሚያመጣ First-line አይደለም። <br>🔹 <b>ተግባር (Role):</b> Alpha-1 adrenergic antagonist used for benign prostatic hyperplasia (BPH) and resistant hypertension.",
+          "❌ <b>D) Furosemide:</b> መልስ ያልሆነበት ምክንያት፡ ለውሃ መቋጠር (Edema) እንጂ ለመደበኛ የደም ግፊት አይመከርም። <br>🔹 <b>ተግባር (Role):</b> Potent loop diuretic used for acute pulmonary edema and heart failure volume overload."
+        ]
+      }
+    ];
