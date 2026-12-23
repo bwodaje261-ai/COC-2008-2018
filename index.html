@@ -428,3 +428,204 @@
       }
     ];
       
+    const allSourceQuestions = blueprintQuestions.concat(practiceAndCalcQuestions);
+
+    function generate100SessionQuestions(sessionKey, selectedCourse) {
+      const filtered = allSourceQuestions.filter(function(item) {
+        return selectedCourse === "ALL" || item.course === selectedCourse;
+      });
+      const pool = filtered.length > 0 ? filtered : allSourceQuestions;
+      const isAfternoon = sessionKey.includes("Afternoon");
+      const shiftLabel = isAfternoon ? "[Afternoon]" : "[Morning]";
+      const yearLabel = sessionKey.split("_")[0];
+      const result = [];
+      const seenKeys = new Set();
+
+      for (let i = 0; i < 100; i++) {
+        const base = pool[i % pool.length];
+        const roundIdx = Math.floor(i / pool.length) + 1;
+        const uniqueId = sessionKey + "_" + base.course + "_" + (i + 1);
+
+        if (!seenKeys.has(uniqueId)) {
+          seenKeys.add(uniqueId);
+          result.push({
+            course: base.course,
+            q: shiftLabel + " [" + yearLabel + " Case #" + (i + 1) + "] " + base.q + (roundIdx > 1 ? " (Case Variant " + roundIdx + ")" : ""),
+            options: base.options.slice(),
+            correctIndex: base.correctIndex,
+            allExplanations: base.allExplanations.slice()
+          });
+        }
+      }
+      return result;
+    }
+
+    let currentQuestions = [];
+    let currentIdx = 0;
+    let userAnswers = [];
+    let timerInterval = null;
+    let remainingSeconds = 7500;
+    let timeExpired = false;
+
+    function formatEHPLETime(sec) {
+      const hrs = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const mins = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const secs = String(sec % 60).padStart(2, "0");
+      return hrs + ":" + mins + ":" + secs;
+    }
+
+    function startEHPLECountdown() {
+      clearInterval(timerInterval);
+      timeExpired = false;
+      remainingSeconds = 7500;
+      const timerEl = document.getElementById("timerText");
+      timerEl.classList.remove("timer-danger");
+      timerEl.textContent = "⏳ የEHPLE ሰዓት (2:05:00): " + formatEHPLETime(remainingSeconds);
+
+      timerInterval = setInterval(function() {
+        remainingSeconds--;
+        if (remainingSeconds <= 300) timerEl.classList.add("timer-danger");
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          timeExpired = true;
+          timerEl.textContent = "⏰ የEHPLE ሰዓት አልቋል! (Time Up)";
+          finishExam();
+          renderCurrentQuestion();
+        } else {
+          timerEl.textContent = "⏳ የEHPLE ሰዓት (2:05:00): " + formatEHPLETime(remainingSeconds);
+        }
+      }, 1000);
+    }
+
+    function getScore() {
+      let s = 0;
+      for (let i = 0; i < userAnswers.length; i++) {
+        if (userAnswers[i] !== null && userAnswers[i] === currentQuestions[i].correctIndex) s++;
+      }
+      return s;
+    }
+
+    function updateHeaderStats() {
+      const total = currentQuestions.length;
+      const score = getScore();
+      document.getElementById("scoreText").textContent = "ውጤት (Score): " + score + " / " + total;
+      document.getElementById("progressText").textContent = "ጥያቄ " + (currentIdx + 1) + " / " + total;
+    }
+
+    function finishExam() {
+      clearInterval(timerInterval);
+      const total = currentQuestions.length;
+      const score = getScore();
+      const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+      document.getElementById("finalScoreText").textContent = "ጠቅላላ ውጤት: " + score + " / " + total + " (" + pct + "%)";
+      document.getElementById("summaryCard").style.display = "block";
+    }
+
+    function renderCurrentQuestion() {
+      const quizArea = document.getElementById("quizArea");
+      quizArea.innerHTML = "";
+      const item = currentQuestions[currentIdx];
+      const chosenIdx = userAnswers[currentIdx];
+      const selectedSessionText = sessionSelect.options[sessionSelect.selectedIndex].text;
+
+      updateHeaderStats();
+
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = selectedSessionText + " | " + item.course;
+      card.appendChild(badge);
+
+      const qP = document.createElement("p");
+      qP.innerHTML = "<b>Q" + (currentIdx + 1) + ".</b> " + item.q;
+      card.appendChild(qP);
+
+      const expDiv = document.createElement("div");
+      expDiv.className = "explanation";
+      const statusDiv = document.createElement("div");
+      statusDiv.className = "status-msg";
+      expDiv.appendChild(statusDiv);
+
+      const expBody = document.createElement("div");
+      expBody.innerHTML = item.allExplanations.join("<br><br>");
+      expDiv.appendChild(expBody);
+
+      item.options.forEach(function(opt, optIdx) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = opt;
+
+        if (chosenIdx !== null || timeExpired) {
+          btn.disabled = true;
+          if (optIdx === item.correctIndex) btn.classList.add("correct-opt");
+          if (optIdx === chosenIdx && chosenIdx !== item.correctIndex) btn.classList.add("wrong-opt");
+        }
+
+        btn.onclick = function() {
+          if (userAnswers[currentIdx] !== null || timeExpired) return;
+          userAnswers[currentIdx] = optIdx;
+          updateHeaderStats();
+          renderCurrentQuestion();
+          if (currentIdx === currentQuestions.length - 1 && userAnswers.every(function(a) { return a !== null; })) finishExam();
+        };
+        card.appendChild(btn);
+      });
+
+      if (chosenIdx !== null) {
+        if (chosenIdx === item.correctIndex) {
+          statusDiv.innerHTML = "🎉 ትክክል ነዎት! (Correct Answer)";
+          statusDiv.style.color = "#15803d";
+        } else {
+          statusDiv.innerHTML = "⚠️ ተሳስተዋል! ትክክለኛው መልስ በአረንጓዴ ተመልክቷል (Incorrect)";
+          statusDiv.style.color = "#b91c1c";
+        }
+        expDiv.style.display = "block";
+      }
+
+      card.appendChild(expDiv);
+      quizArea.appendChild(card);
+
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      prevBtn.disabled = (currentIdx === 0);
+      nextBtn.textContent = (currentIdx === currentQuestions.length - 1) ? "✅ ፈተናውን ጨርስ (Finish)" : "Next (ቀጣይ) ➡️";
+    }
+
+    function loadQuestions() {
+      const selectedSession = sessionSelect.value;
+      const selectedCourse = document.getElementById("courseSelect").value;
+
+      currentQuestions = generate100SessionQuestions(selectedSession, selectedCourse);
+      currentIdx = 0;
+      userAnswers = new Array(currentQuestions.length).fill(null);
+      document.getElementById("summaryCard").style.display = "none";
+      document.getElementById("scorePanel").style.display = "block";
+      document.getElementById("navRow").style.display = "flex";
+      startEHPLECountdown();
+      renderCurrentQuestion();
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", function() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderCurrentQuestion();
+      }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", function() {
+      if (currentIdx < currentQuestions.length - 1) {
+        currentIdx++;
+        renderCurrentQuestion();
+      } else {
+        finishExam();
+      }
+    });
+
+    document.getElementById("loadBtn").addEventListener("click", loadQuestions);
+    document.getElementById("restartBtn").addEventListener("click", loadQuestions);
+  </script>
+</body>
+</html>
