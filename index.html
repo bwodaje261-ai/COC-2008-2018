@@ -302,13 +302,97 @@
       sessionSelect.appendChild(group);
     }
 
+    const blueprintQuestions = [
+      {
+        course: "PatientCare",
+        q: "A 54-year-old male presents with fatigue and dark urine. Lab results: AST 245 U/L [Normal: 8-48 U/L], ALT 310 U/L [Normal: 7-55 U/L], Total Bilirubin 3.8 mg/dL [Normal: 0.1-1.2 mg/dL], Serum Creatinine 0.9 mg/dL [Normal: 0.7-1.3 mg/dL]. He takes Atorvastatin 40 mg, Metformin 1000 mg, Lisinopril 10 mg, and Aspirin 81 mg. Which drug must be discontinued immediately?",
+        options: ["A) Metformin", "B) Atorvastatin", "C) Lisinopril", "D) Aspirin"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) Metformin:</b> መልስ ያልሆነበት ምክንያት፡ የኩላሊት ስራው (SCr 0.9) ጤናማ ስለሆነ ቀጥተኛ የጉበት መርዝነት አያመጣም። <br>🔹 <b>ተግባር (Role):</b> First-line biguanide for Type 2 Diabetes that decreases hepatic glucose production.",
+          "✅ <b>B) Atorvastatin:</b> ትክክለኛ መልስ፡ የጉበት ኢንዛይሞች (AST/ALT) ከመደበኛው በ3 እጥፍ በላይ ስለጨመሩ ስታቲን ወዲያውኑ መቆም አለበት። <br>🔹 <b>ተግባር (Role):</b> HMG-CoA reductase inhibitor used to lower LDL cholesterol and prevent cardiovascular events.",
+          "❌ <b>C) Lisinopril:</b> መልስ ያልሆነበት ምክንያት፡ ዋና ጉዳቱ ደረቅ ሳልና ፖታስየም መጨመር እንጂ ይህን የመሰለ ሄፓታይተስ አይደለም። <br>🔹 <b>ተግባር (Role):</b> ACE inhibitor used for hypertension, heart failure, and diabetic nephropathy.",
+          "❌ <b>D) Aspirin:</b> መልስ ያልሆነበት ምክንያት፡ በዝቅተኛ መጠን (81 mg) ለጨጓራ መቆጣት እንጂ ለከፍተኛ የጉበት ኢንዛይም መጨመር ተጠያቂ አይደለም። <br>🔹 <b>ተግባር (Role):</b> Antiplatelet agent (COX-1 inhibitor) used for secondary prevention of MI and stroke."
+        ]
+      },
+      {
+        course: "PatientCare",
+        q: "A 65-year-old female with atrial fibrillation taking Warfarin presents with gum bleeding. Lab results: INR 7.4 [Target: 2.0-3.0], Hemoglobin 11.8 g/dL [Normal: 12.0-15.5 g/dL], Platelets 220,000/µL [Normal: 150,000-450,000/µL]. What is the most appropriate intervention?",
+        options: ["A) Protamine sulfate IV", "B) Hold Warfarin and give oral Vitamin K1", "C) Administer Enoxaparin SC", "D) Give Tranexamic acid alone"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) Protamine sulfate:</b> መልስ ያልሆነበት ምክንያት፡ ይህ ሄፓሪንን እንጂ ዋርፋሪንን አያረክስም። <br>🔹 <b>ተግባር (Role):</b> Specific antidote that binds and neutralizes Unfractionated Heparin (UFH).",
+          "✅ <b>B) Hold Warfarin & oral Vitamin K1:</b> ትክክለኛ መልስ፡ INR > 5.0 ሆኖ ቀላል ደም መፍሰስ ሲኖር ዋርፋሪን ቆሞ ቫይታሚን K1 ይሰጣል። <br>🔹 <b>ተግባር (Role):</b> Restores hepatic synthesis of vitamin K-dependent clotting factors II, VII, IX, and X.",
+          "❌ <b>C) Enoxaparin SC:</b> መልስ ያልሆነበት ምክንያት፡ ደም መፍሰሱን በማባባስ ለህይወት አስጊ ያደርገዋል። <br>🔹 <b>ተግባር (Role):</b> Low-molecular-weight heparin (LMWH) used for DVT/PE prophylaxis and treatment.",
+          "❌ <b>D) Tranexamic acid:</b> መልስ ያልሆነበት ምክንያት፡ የINR መጠንን ወደ መደበኛው አይመልስም። <br>🔹 <b>ተግባር (Role):</b> Antifibrinolytic agent that inhibits plasminogen activation during heavy bleeding."
+        ]
+      },
+      {
+        course: "FirstLine",
+        q: "According to Ethiopian Standard Treatment Guidelines (STG), what is the first-line empiric antibiotic regimen for an otherwise healthy outpatient adult diagnosed with Community-Acquired Pneumonia (CAP)?",
+        options: ["A) Amoxicillin 1 g PO TID", "B) Ciprofloxacin 500 mg PO BID", "C) Gentamicin 80 mg IV TID", "D) Vancomycin 1 g IV BID"],
+        correctIndex: 0,
+        allExplanations: [
+          "✅ <b>A) Amoxicillin:</b> ትክክለኛ መልስ፡ በኢትዮጵያ STG መሰረት ጤናማ ለሆነ አዋቂ CAP ታካሚ የመጀመሪያ ምርጫ (First-line) አሞክሲሲሊን ነው። <br>🔹 <b>ተግባር (Role):</b> Broad-spectrum aminopenicillin targeting Streptococcus pneumoniae in outpatient CAP.",
+          "❌ <b>B) Ciprofloxacin:</b> መልስ ያልሆነበት ምክንያት፡ ሲፕሮፍሎክሳሲን የሳንባ ምች አምጪውን (S. pneumoniae) በደንብ አይሸፍንም። <br>🔹 <b>ተግባር (Role):</b> Fluoroquinolone primarily used for Gram-negative UTIs, typhoid fever, and GI infections.",
+          "❌ <b>C) Gentamicin:</b> መልስ ያልሆነበት ምክንያት፡ ለአናይሮቢክና ለሳንባ ምች ባክቴሪያዎች የመጀመሪያ ምርጫ አይደለም። <br>🔹 <b>ተግባር (Role):</b> Aminoglycoside antibiotic reserved for severe aerobic Gram-negative sepsis.",
+          "❌ <b>D) Vancomycin:</b> መልስ ያልሆነበት ምክንያት፡ ለተመላላሽ ታካሚ ሳይሆን ለከባድ MRSA ኢንፌክሽን ብቻ የሚያገለግል ነው። <br>🔹 <b>ተግባር (Role):</b> Glycopeptide antibiotic reserved for Methicillin-Resistant Staphylococcus aureus (MRSA)."
+        ]
+      },
+      {
+        course: "FirstLine",
+        q: "A 42-year-old Black African male with no diabetes or kidney disease is newly diagnosed with Stage 1 Hypertension (BP 148/94 mmHg). Which class is recommended as first-line monotherapy?",
+        options: ["A) Beta-blocker (Atenolol)", "B) Calcium Channel Blocker (Amlodipine)", "C) Alpha-blocker (Prazosin)", "D) Loop diuretic (Furosemide)"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) Atenolol:</b> መልስ ያልሆነበት ምክንያት፡ የልብ ድካም ከሌለ በስተቀር ለደም ግፊት የመጀመሪያ ምርጫ አይደለም። <br>🔹 <b>ተግባር (Role):</b> Cardioselective beta-1 blocker used for angina, post-MI, and heart rate control.",
+          "✅ <b>B) Amlodipine:</b> ትክክለኛ መልስ፡ ለጥቁር አፍሪካውያን ታካሚዎች CCB (Amlodipine) ወይም Thiazide የመጀመሪያ ምርጫ (First-line) ናቸው። <br>🔹 <b>ተግባር (Role):</b> Dihydropyridine calcium channel blocker that relaxes arterial smooth muscle to lower BP.",
+          "❌ <b>C) Prazosin:</b> መልስ ያልሆነበት ምክንያት፡ ድንገተኛ የግፊት መውደቅ (Orthostatic hypotension) ስለሚያመጣ First-line አይደለም። <br>🔹 <b>ተግባር (Role):</b> Alpha-1 adrenergic antagonist used for benign prostatic hyperplasia (BPH) and resistant hypertension.",
+          "❌ <b>D) Furosemide:</b> መልስ ያልሆነበት ምክንያት፡ ለውሃ መቋጠር (Edema) እንጂ ለመደበኛ የደም ግፊት አይመከርም። <br>🔹 <b>ተግባር (Role):</b> Potent loop diuretic used for acute pulmonary edema and heart failure volume overload."
+        ]
+      }
+    ];
 
-
-
-
-
-
-
+    const practiceAndCalcQuestions = [
+      {
+        course: "PharmacyPractice",
+        q: "During dispensing in a community pharmacy, a patient presents a prescription for Tetracycline 500 mg capsules and Ferrous Sulfate 325 mg tablets. What is the mandatory pharmacist counseling point?",
+        options: ["A) Take both tablets together with milk", "B) Separate administration by at least 2 to 3 hours", "C) Crush tetracycline into warm juice", "D) Take ferrous sulfate only at bedtime with antacids"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) Take together with milk:</b> መልስ ያልሆነበት ምክንያት፡ በወተት ውስጥ ያለው ካልሲየም መድኃኒቱን አስሮ እንዳይሰራ ያደርገዋል። <br>🔹 <b>ተግባር (Role):</b> Forms insoluble calcium-tetracycline chelates, causing antibiotic treatment failure.",
+          "✅ <b>B) Separate by 2-3 hours:</b> ትክክለኛ መልስ፡ ብረት (Iron) እና ቴትራሳይክሊን በአንድ ላይ ከተወሰዱ ተጣብቀው (Chelation) መምጠጥ ስለሚያቆሙ መለያየት አለባቸው። <br>🔹 <b>ተግባር (Role):</b> Prevents divalent cation chelation in the GI tract, ensuring full absorption of both drugs.",
+          "❌ <b>C) Crush into juice:</b> መልስ ያልሆነበት ምክንያት፡ ካፕሱሉን መክፈት የጉሮሮ መቃጠል (Esophageal ulceration) ያስከትላል። <br>🔹 <b>ተግባር (Role):</b> Improper dosage manipulation that increases local mucosal irritation.",
+          "❌ <b>D) Take with antacids:</b> መልስ ያልሆነበት ምክንያት፡ አንታሲዶች አሉሚኒየምና ማግኒዚየም ስላላቸው ሁለቱንም መድኃኒቶች ይዘጋሉ። <br>🔹 <b>ተግባር (Role):</b> Neutralizes gastric acid, which impairs iron dissolution and chelates tetracyclines."
+        ]
+      },
+      {
+        course: "PharmacyPractice",
+        q: "In good dispensing practice, a pharmacist receives a prescription written as 'Amoxicillin 500 mg, Sig: 1 cap tid for 7 days' without the patient's age or weight on a pediatric-looking card. What should the pharmacist do first?",
+        options: ["A) Dispense adult capsules immediately", "B) Contact the prescriber to verify patient age and weight", "C) Substitute with Azithromycin suspension", "D) Halve the capsule powder manually"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) Dispense adult capsules:</b> መልስ ያልሆነበት ምክንያት፡ ታካሚው ህጻን ከሆነ ከፍተኛ የመድኃኒት መመረዝ (Overdose) ያስከትላል። <br>🔹 <b>ተግባር (Role):</b> Unsafe dispensing practice violating prescription verification standards.",
+          "✅ <b>B) Contact prescriber to verify:</b> ትክክለኛ መልስ፡ የታካሚው ዕድሜና ክብደት ሳይረጋገጥ ትክክለኛውን መጠን (Dose) ማረጋገጥ አይቻልም። <br>🔹 <b>ተግባር (Role):</b> Essential clinical verification step in Good Dispensing Practice to prevent medication errors.",
+          "❌ <b>C) Substitute Azithromycin:</b> መልስ ያልሆነበት ምክንያት፡ ያለ ሐኪም ፈቃድ የመድኃኒት ዓይነት መቀየር ህገ-ወጥ ነው። <br>🔹 <b>ተግባር (Role):</b> Therapeutic substitution requiring explicit prescriber authorization.",
+          "❌ <b>D) Halve capsule powder:</b> መልስ ያልሆነበት ምክንያት፡ ትክክለኛ መጠን ስለማይሰጥና ህጻናት መዋጥ ስለማይችሉ ስህተት ነው። <br>🔹 <b>ተግባር (Role):</b> Inaccurate compounding method when commercial pediatric suspensions exist."
+        ]
+      },
+      {
+        course: "Calculations",
+        q: "A 15 kg child requires Amoxicillin oral suspension at 40 mg/kg/day divided into two doses (BID). If the available suspension is 250 mg/5 mL, how many milliliters should the parent give per single dose?",
+        options: ["A) 3 mL", "B) 6 mL", "C) 12 mL", "D) 15 mL"],
+        correctIndex: 1,
+        allExplanations: [
+          "❌ <b>A) 3 mL:</b> መልስ ያልሆነበት ምክንያት፡ ይህ 150 mg ብቻ ይሰጣል (በቀን 300 mg ማለት ነው)። <br>🔹 <b>ተግባር (Role):</b> Delivers 150 mg per dose (half of the required pediatric dose).",
+          "✅ <b>B) 6 mL:</b> ትክክለኛ መልስ፡ ጠቅላላ የቀን ዶዝ = 15 kg × 40 mg = 600 mg/day፤ ለሁለት ሲከፈል 300 mg/dose፤ (300 mg × 5 mL) ÷ 250 mg = 6 mL ይሆናል። <br>🔹 <b>ተግባር (Role):</b> Delivers the exact 300 mg single dose required every 12 hours.",
+          "❌ <b>C) 12 mL:</b> መልስ ያልሆነበት ምክንያት፡ ይህ የሙሉ ቀን (600 mg) መጠን እንጂ የአንድ ጊዜ ዶዝ አይደለም። <br>🔹 <b>ተግባር (Role):</b> Total daily volume (600 mg/day) before dividing into BID dosing.",
+          "❌ <b>D) 15 mL:</b> መልስ ያልሆነበት ምክንያት፡ ይህ 750 mg ይሰጣል፤ ለህጻኑ በጣም የበዛ መጠን ነው። <br>🔹 <b>ተግባር (Role):</b> Delivers 750 mg, exceeding the prescribed pediatric dose."
+        ]
+      },
+      {
+        course: "Calculations",
+        q: "An IV infusion of 1,000 mL Normal Saline (0.9% NaCl) is ordered to run over 8 hours using an IV administration set with a drop factor of 20 drops/mL. What is the correct flow rate in drops per minute (gtt/min)?",
 
 const allSourceQuestions = blueprintQuestions.concat(practiceAndCalcQuestions);
 
